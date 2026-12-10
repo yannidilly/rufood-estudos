@@ -69,13 +69,60 @@
   ol.flow li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 31px; bottom: 3px; width: 2px; background: var(--line); }
   .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--c); border: 1px solid var(--c); border-radius: 4px; padding: 0 6px; margin-right: 6px; text-transform: uppercase; }
 
-  svg { max-width: 100%; height: auto; display: block; }
-  svg .box { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
-  svg .end { fill: var(--code); stroke: var(--base); stroke-width: 1.5; }
-  svg .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
-  svg text { fill: var(--text); font: 700 12.5px system-ui, sans-serif; text-anchor: middle; }
-  svg text.sub { fill: var(--muted); font-weight: 400; font-size: 12px; }
-  svg marker path { fill: var(--muted); }
+  .estado svg { max-width: 100%; height: auto; display: block; }
+  .estado svg .box { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
+  .estado svg .end { fill: var(--code); stroke: var(--base); stroke-width: 1.5; }
+  .estado svg .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .estado svg text { fill: var(--text); font: 700 12.5px system-ui, sans-serif; text-anchor: middle; }
+  .estado svg text.sub { fill: var(--muted); font-weight: 400; font-size: 12px; }
+  .estado svg marker path { fill: var(--muted); }
+
+  nav a.ativo { background: var(--code); color: var(--accent); font-weight: 700; }
+
+  /* jornada */
+  .passos { display: flex; align-items: stretch; gap: 26px; margin: 14px 0; }
+  .passo { --c: var(--base); flex: 1 1 0; min-width: 0; position: relative; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .passo .quem { display: block; font: 700 12.5px ui-monospace, Menlo, monospace; color: var(--c); margin-bottom: 4px; overflow-wrap: anywhere; }
+  .passo + .passo::before { content: "→"; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+  .passos.v { flex-direction: column; }
+  .passos.v .passo { flex: none; }
+  .passos.v .passo + .passo::before { content: "↓"; left: 50%; top: -23px; transform: translateX(-50%); }
+  .passo.model { --c: var(--model); } .passo.ui { --c: var(--ui); } .passo.svc { --c: var(--svc); } .passo.repo { --c: var(--repo); } .passo.ctl { --c: var(--ctl); }
+  .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+
+  /* chips nas camadas */
+  .layer .chips code { color: var(--text); background: var(--bg); border: 1px solid var(--c); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; }
+
+  /* barras por pacote */
+  .barras { display: grid; grid-template-columns: max-content 1fr max-content; gap: 6px 12px; align-items: center; font-size: 14px; }
+  .barras i { display: block; height: 14px; border-radius: 4px; background: var(--c); }
+
+  /* mapa do domínio */
+  .domain svg { width: 100%; min-width: 700px; height: auto; display: block; }
+  .domain .box rect { fill: var(--bg); stroke-width: 2; }
+  .domain .box text { font: 600 13px system-ui, sans-serif; fill: var(--text); }
+  .domain .box text.sub { font: 10.5px system-ui, sans-serif; fill: var(--muted); }
+  .domain .edge { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+  .domain .edge-label { font: 12px system-ui, sans-serif; fill: var(--muted); }
+
+  .formula { background: #1f2328; color: #f2f2f2; border: 1px solid var(--line); }
+  .formula .c { color: #8fd3a8; }
+  .st { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .st.ok { color: var(--svc); } .st.at { color: var(--repo); }
+
+  /* UML */
+  .uml-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 12px; }
+  .uml-tabs button, .zoom button { font: 600 14px system-ui, sans-serif; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+  .uml-tabs button.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .zoom { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .zoom button { padding: 3px 10px; font-size: 13px; }
+  .uml-panel { display: none; }
+  .uml-panel.active { display: block; }
+  .uml-panel pre.mermaid { background: #fff; color: #1f2328; border: 1px solid var(--line); max-height: 75vh; overflow: auto; text-align: center; }
+  .uml-panel svg { max-width: none !important; height: auto; }
+  .uml-note { font-size: 14.5px; color: var(--muted); }
+  .notation { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+  .offline { display: none; border: 1px solid var(--repo); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 
   .warn { border-left: 5px solid var(--repo); }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
@@ -87,6 +134,9 @@
     nav a { display: inline-block; }
     main { padding: 24px 18px 60px; }
     .side { grid-template-columns: 1fr; }
+    .side > * { grid-column: auto !important; }
+    .passos { flex-direction: column; }
+    .passos .passo + .passo::before { content: "↓"; left: 50%; top: -23px; transform: translateX(-50%); }
   }
 </style>
 </head>
@@ -95,6 +145,7 @@
 
 <nav>
   <strong>RUFood</strong>
+  <a href="index.html">← Início</a>
   <a href="#visao">1. Visão geral</a>
   <a href="#rodar">2. Como rodar</a>
   <a href="#camadas">3. Arquitetura</a>
@@ -107,8 +158,9 @@
   <a href="#regras">10. Regras de negócio</a>
   <a href="#excecoes">11. Exceções</a>
   <a href="#oo">12. Conceitos de OO</a>
-  <a href="#atencao">13. Pontos de atenção</a>
-  <a href="#comecar">14. Por onde começar</a>
+  <a href="#uml">13. Diagramas UML</a>
+  <a href="#atencao">14. Pontos de atenção</a>
+  <a href="#comecar">15. Por onde começar</a>
 </nav>
 
 <main>
@@ -124,6 +176,15 @@
     <div class="card"><h3>🧑 Cliente</h3><p>Busca restaurantes, monta o pedido, aplica cupom, paga com saldo, acompanha e avalia.</p></div>
     <div class="card"><h3>🍳 Restaurante</h3><p>Mantém cardápio e cupons, configura funcionamento, aceita ou recusa pedidos e marca como prontos.</p></div>
     <div class="card"><h3>🛵 Motoboy</h3><p>Define preferências, assume entregas, confirma com o código do cliente e vê o extrato de ganhos.</p></div>
+  </div>
+
+  <h3>A história de um pedido</h3>
+  <div class="passos">
+    <div class="passo svc"><span class="quem">🍳 Restaurante</span>Monta o cardápio e cria cupons.</div>
+    <div class="passo ui"><span class="quem">🧑 Cliente</span>Busca, monta o pedido e paga com o saldo.</div>
+    <div class="passo svc"><span class="quem">🍳 Restaurante</span>Aceita, prepara e marca como pronto.</div>
+    <div class="passo repo"><span class="quem">🛵 Motoboy</span>Assume e entrega, pedindo o código de 4 dígitos.</div>
+    <div class="passo ui"><span class="quem">🧑 Cliente</span>Avalia restaurante e motoboy, com gorjeta opcional.</div>
   </div>
 </section>
 
@@ -148,21 +209,20 @@ java -cp target/classes com.rufood.Main</code></pre>
   <h2>3. Arquitetura em camadas</h2>
   <p>Cada pacote tem um papel. A chamada normalmente desce: a tela pede algo a um serviço, o serviço aplica a operação no modelo e manda o repositório salvar.</p>
 
-  <div class="side">
-    <div class="layer ctl"><b>controller</b><small>Listeners dos botões de login e cadastro. Só repassam o evento para a tela.</small></div>
-    <div class="layer ui" style="grid-column: span 2"><b>ui</b><small>Janela, telas e painéis Swing. Lê campos, chama serviços, mostra resultados e mensagens de erro.</small></div>
-  </div>
+  <div class="layer ctl"><b>controller</b><small>Listeners dos botões de login e cadastro. Só repassam o evento para a tela.</small><div class="chips"><code>EntrarListener</code><code>AbrirCadastroListener</code><code>CadastrarContaListener</code><code>AlterarPerfilListener</code><code>VoltarLoginListener</code></div></div>
+  <div class="arrow">▲▼ ligado às telas</div>
+  <div class="layer ui"><b>ui</b><small>Janela, telas e painéis Swing. Lê campos, chama serviços, mostra resultados e mensagens de erro.</small><div class="chips"><code>JanelaPrincipal</code><code>TelaLogin</code><code>TelaCadastro</code><code>PainelGerenciamentoConta</code><code>PainelCliente</code><code>PainelBuscaRestaurantes</code><code>PainelNovoPedidoCliente</code><code>PainelPedidosCliente</code><code>PainelAvaliacaoCliente</code><code>PainelSaldoCliente</code><code>PainelRestaurante</code><code>PainelCardapioRestaurante</code><code>PainelFuncionamentoRestaurante</code><code>PainelCuponsRestaurante</code><code>PainelPedidosRestaurante</code><code>PainelMotoboy</code></div></div>
   <div class="arrow">▼ chama</div>
-  <div class="layer svc"><b>service</b><small>Casos de uso: confere quem está pedindo, coordena o modelo e dispara a gravação. Ex.: <code>ConfirmarPedidoService</code>.</small></div>
+  <div class="layer svc"><b>service</b><small>Casos de uso: confere quem está pedindo, coordena o modelo e dispara a gravação.</small><div class="chips"><code>CadastroService</code><code>AutenticacaoService</code><code>ContaService</code><code>VerificadorIntegridadeConta</code><code>ClienteService</code><code>BuscaRestauranteService</code><code>MontarPedidoService</code><code>ConfirmarPedidoService</code><code>PedidosClienteService</code><code>CodigoEntregaService</code><code>AvaliacaoService</code><code>CardapioService</code><code>CupomService</code><code>PedidosRestauranteService</code><code>MotoboyService</code></div></div>
   <div class="arrow">▼ usa ▼</div>
   <div class="side">
-    <div class="layer model" style="grid-column: span 2"><b>model</b><small>Entidades e <strong>as regras de negócio principais</strong>. Não conhece tela nem arquivo.</small></div>
-    <div class="layer repo"><b>repository</b><small>Converte objetos em linhas CSV e vice-versa.</small></div>
+    <div class="layer model" style="grid-column: span 2"><b>model</b><small>Entidades e <strong>as regras de negócio principais</strong>. Não conhece tela nem arquivo.</small><div class="chips"><code>Usuario</code><code>Cliente</code><code>Restaurante</code><code>Motoboy</code><code>Endereco</code><code>Secao</code><code>Produto</code><code>EntradaCardapio</code><code>Pedido</code><code>Item</code><code>SituacaoPedido</code><code>StatusPedido</code><code>ResumoPedido</code><code>Cobranca</code><code>Cupom</code><code>CupomFixo</code><code>CupomPercentual</code><code>Avaliacao</code><code>«Avaliavel»</code><code>«Descontavel»</code><code>«ItemConsultavel»</code><code>«RestauranteConsultavel»</code></div></div>
+    <div class="layer repo"><b>repository</b><small>Converte objetos em linhas CSV e vice-versa.</small><div class="chips"><code>«Repositorio»</code><code>RepositorioArquivo</code><code>RepositorioArquivoPorId</code><code>UsuarioRepositorio</code><code>CardapioRepositorio</code><code>PedidoRepositorio</code><code>PedidoItemRepositorio</code><code>CupomRepositorio</code><code>AvaliacaoRepositorio</code><code>ArmazenamentoArquivo</code></div></div>
   </div>
   <div class="arrow">▼ todas se apoiam em ▼</div>
   <div class="side">
-    <div class="layer" style="grid-column: span 2"><b>exception</b><small>Erros próprios do sistema.</small></div>
-    <div class="layer"><b>util</b><small><code>Validador</code> (CPF, CNPJ…) e <code>LinhaArquivo</code> (CSV).</small></div>
+    <div class="layer" style="grid-column: span 2"><b>exception</b><small>Erros próprios do sistema.</small><div class="chips"><code>RufoodException</code><code>ValidacaoException</code><code>PersistenciaException</code><code>SaldoInsuficienteException</code><code>…</code></div></div>
+    <div class="layer"><b>util</b><small>Validações (CPF, CNPJ…) e formato CSV.</small><div class="chips"><code>Validador</code><code>LinhaArquivo</code></div></div>
   </div>
 
   <p><strong>Não é uma separação rígida.</strong> Algumas telas usam repositórios e o modelo diretamente (a aba Funcionamento, por exemplo), e <code>PedidoRepositorio</code> depende de <code>CupomService</code> para reencontrar o cupom de um pedido salvo.</p>
@@ -190,10 +250,91 @@ java -cp target/classes com.rufood.Main</code></pre>
     ├── repository/   (10)       leitura e escrita dos CSV
     ├── exception/    (18)       exceções do sistema
     └── util/         (2)        Validador, LinhaArquivo</code></pre>
+
+  <h3>Onde está o volume de código</h3>
+  <div class="barras">
+    <code>ui</code><i style="--c: var(--ui); width: 100.0%"></i><span>3298 linhas</span>
+    <code>service</code><i style="--c: var(--svc); width: 70.2%"></i><span>2314 linhas</span>
+    <code>model</code><i style="--c: var(--model); width: 57.4%"></i><span>1893 linhas</span>
+    <code>repository</code><i style="--c: var(--repo); width: 31.9%"></i><span>1051 linhas</span>
+    <code>exception</code><i style="--c: var(--base); width: 7.2%"></i><span>236 linhas</span>
+    <code>util</code><i style="--c: var(--base); width: 5.5%"></i><span>180 linhas</span>
+    <code>controller</code><i style="--c: var(--ctl); width: 3.2%"></i><span>105 linhas</span>
+  </div>
 </section>
 
 <section id="dominio">
   <h2>5. Modelo de domínio</h2>
+  <p>Como os objetos se relacionam. △ é herança, ◆ é composição ("é feito de"), seta simples é referência ("conhece"). ★ marca quem implementa <code>Avaliavel</code>. O <code>Pedido</code>, em azul, é o centro.</p>
+  <div class="card domain scroll">
+    <svg viewBox="0 0 880 620" role="img" aria-label="Mapa do domínio do RUFood">
+      <defs>
+        <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L12,6 L0,12 z" style="fill:var(--card);stroke:var(--muted)" stroke-width="1.5"/></marker>
+        <marker id="dia" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" style="fill:var(--muted)"/></marker>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" style="stroke:var(--muted)" stroke-width="1.6"/></marker>
+      </defs>
+
+      <!-- herança de usuário -->
+      <path class="edge" d="M160 170 V135 H720 V170"/>
+      <path class="edge" d="M430 170 V95" marker-end="url(#tri)"/>
+      <text class="edge-label" x="560" y="128">é um</text>
+      <path class="edge" d="M340 60 H220" marker-end="url(#arr)"/>
+      <text class="edge-label" x="252" y="52">endereco</text>
+
+      <!-- Pedido -> Cliente / Motoboy / Restaurante -->
+      <path class="edge" d="M380 300 V275 H160 V250" marker-end="url(#arr)"/>
+      <text class="edge-label" x="220" y="268">cliente</text>
+      <path class="edge" d="M470 300 V250" marker-end="url(#arr)"/>
+      <text class="edge-label" x="478" y="282">motoboy 0..1</text>
+      <path class="edge" d="M520 330 H580 V210 H630" marker-end="url(#arr)"/>
+      <text class="edge-label" x="586" y="300">restaurante</text>
+
+      <!-- Pedido -> Cupom -->
+      <path class="edge" d="M340 340 H250" marker-end="url(#arr)"/>
+      <text class="edge-label" x="262" y="332">cupom 0..1</text>
+      <!-- Cupom △ filhas -->
+      <path class="edge" d="M160 415 V372" marker-end="url(#tri)"/>
+      <path class="edge" d="M90 430 V415 H240 V430"/>
+
+      <!-- composições -->
+      <path class="edge" d="M720 250 V310" marker-start="url(#dia)" marker-end="url(#arr)"/>
+      <text class="edge-label" x="730" y="290">cardapio 0..*</text>
+      <path class="edge" d="M720 370 V440" marker-start="url(#dia)" marker-end="url(#arr)"/>
+      <text class="edge-label" x="730" y="410">produtos 0..*</text>
+      <path class="edge" d="M430 400 V440" marker-start="url(#dia)" marker-end="url(#arr)"/>
+      <text class="edge-label" x="440" y="425">itens 0..*</text>
+      <path class="edge" d="M520 470 H630" marker-end="url(#arr)"/>
+      <text class="edge-label" x="548" y="462">produto</text>
+      <!-- Pedido -> SituacaoPedido -->
+      <path class="edge" d="M390 400 V420 H325 V560 H340" marker-start="url(#dia)" marker-end="url(#arr)"/>
+      <text class="edge-label" x="268" y="525">situacao</text>
+      <!-- Situacao -> Status -->
+      <path class="edge" d="M520 590 H630" marker-end="url(#arr)"/>
+      <text class="edge-label" x="548" y="582">status</text>
+
+      <!-- caixas -->
+      <g class="box"><rect x="60" y="30" width="160" height="60" rx="10" style="stroke:var(--model)"/><text x="140" y="56" text-anchor="middle">Endereco</text><text class="sub" x="140" y="76" text-anchor="middle">coordenadas x, y</text></g>
+      <g class="box"><rect x="340" y="25" width="180" height="70" rx="10" style="stroke:var(--model)"/><text x="430" y="52" text-anchor="middle">Usuario</text><text class="sub" x="430" y="74" text-anchor="middle">abstrata · nome, e-mail, senha</text></g>
+
+      <g class="box"><rect x="70" y="170" width="180" height="80" rx="10" style="stroke:var(--model)"/><text x="160" y="198" text-anchor="middle">Cliente</text><text class="sub" x="160" y="220" text-anchor="middle">cpf, saldo</text><text class="sub" x="160" y="238" text-anchor="middle">debitar() · adicionarCredito()</text></g>
+      <g class="box"><rect x="340" y="170" width="180" height="80" rx="10" style="stroke:var(--model)"/><text x="430" y="196" text-anchor="middle">Motoboy</text><text class="sub" x="430" y="216" text-anchor="middle">cpf, frete mín., volume máx.</text><text class="sub" x="430" y="238" text-anchor="middle" style="fill:var(--ctl);font-weight:600">★ Avaliavel</text></g>
+      <g class="box"><rect x="630" y="170" width="180" height="80" rx="10" style="stroke:var(--model)"/><text x="720" y="196" text-anchor="middle">Restaurante</text><text class="sub" x="720" y="216" text-anchor="middle">cnpj, horário, aberto, limite</text><text class="sub" x="720" y="238" text-anchor="middle" style="fill:var(--ctl);font-weight:600">★ Avaliavel</text></g>
+
+      <g class="box"><rect x="70" y="310" width="180" height="60" rx="10" style="stroke:var(--model)"/><text x="160" y="336" text-anchor="middle">Cupom (abstrata)</text><text class="sub" x="160" y="356" text-anchor="middle">código, validade, restaurante</text></g>
+      <g class="box"><rect x="20" y="430" width="140" height="50" rx="10" style="stroke:var(--model)"/><text x="90" y="452" text-anchor="middle">CupomFixo</text><text class="sub" x="90" y="470" text-anchor="middle">valor em R$</text></g>
+      <g class="box"><rect x="170" y="430" width="140" height="50" rx="10" style="stroke:var(--model)"/><text x="240" y="452" text-anchor="middle">CupomPercentual</text><text class="sub" x="240" y="470" text-anchor="middle">% do subtotal</text></g>
+
+      <g class="box"><rect x="340" y="300" width="180" height="100" rx="10" style="stroke:var(--ui)"/><text x="430" y="326" text-anchor="middle">Pedido</text><text class="sub" x="430" y="348" text-anchor="middle">id, código de entrega</text><text class="sub" x="430" y="366" text-anchor="middle">confirmar() · aceitar() · recusar()</text><text class="sub" x="430" y="384" text-anchor="middle">getTotal() · getVolume()</text></g>
+      <g class="box"><rect x="630" y="310" width="180" height="60" rx="10" style="stroke:var(--model)"/><text x="720" y="336" text-anchor="middle">Secao</text><text class="sub" x="720" y="356" text-anchor="middle">ex.: “Bebidas”</text></g>
+
+      <g class="box"><rect x="340" y="440" width="180" height="60" rx="10" style="stroke:var(--model)"/><text x="430" y="466" text-anchor="middle">Item</text><text class="sub" x="430" y="486" text-anchor="middle">produto × quantidade</text></g>
+      <g class="box"><rect x="630" y="440" width="180" height="60" rx="10" style="stroke:var(--model)"/><text x="720" y="466" text-anchor="middle">Produto</text><text class="sub" x="720" y="486" text-anchor="middle">id, preço, prato do dia</text></g>
+
+      <g class="box"><rect x="340" y="540" width="180" height="60" rx="10" style="stroke:var(--model)"/><text x="430" y="566" text-anchor="middle">SituacaoPedido</text><text class="sub" x="430" y="586" text-anchor="middle">avancarStatus(responsável)</text></g>
+      <g class="box"><rect x="630" y="540" width="180" height="60" rx="10" style="stroke:var(--model)"/><text x="720" y="566" text-anchor="middle">«enum» StatusPedido</text><text class="sub" x="720" y="586" text-anchor="middle">7 estados</text></g>
+    </svg>
+  </div>
+
   <h3>Hierarquias</h3>
 <pre><code>Usuario (abstrata)                    Cupom (abstrata) ── implements Descontavel
 ├── Cliente                           ├── CupomFixo         abate um valor em R$
@@ -201,19 +342,7 @@ java -cp target/classes com.rufood.Main</code></pre>
 │                  RestauranteConsultavel
 └── Motoboy ────── Avaliavel          EntradaCardapio ── implements ItemConsultavel</code></pre>
 
-  <h3>Como as peças se ligam</h3>
-<pre><code>Restaurante 1 ──── * Secao 1 ──── * Produto
-     │ 1                              ▲ 1
-     │                                │
-     │ *                              │
-   Pedido 1 ──────────────── * Item ──┘   (produto + quantidade)
-     ├── 1     Cliente        quem pediu
-     ├── 0..1  Motoboy        definido na retirada
-     ├── 0..1  Cupom
-     ├── 1     Endereco       destino (coordenadas x, y)
-     └── 1     SituacaoPedido ──► StatusPedido (enum)
-
-Avaliacao ──► refere por id: pedido, cliente e avaliado (restaurante ou motoboy)</code></pre>
+  <p><code>Avaliacao</code> não aparece no mapa: ela guarda apenas os ids do pedido, do cliente e de quem foi avaliado.</p>
 
   <h3>Classes principais</h3>
   <div class="uml">
@@ -244,7 +373,7 @@ Avaliacao ──► refere por id: pedido, cliente e avaliado (restaurante ou mo
 <section id="pedido">
   <h2>6. Ciclo de vida de um pedido</h2>
   <p>Se você entender este diagrama, entende o sistema. Os três perfis colaboram sobre o mesmo <code>Pedido</code>.</p>
-  <div class="scroll">
+  <div class="scroll estado">
   <svg viewBox="0 0 860 320" style="min-width:640px" role="img" aria-label="Máquina de estados do pedido: preenchendo, aguardando aceite, em preparo, aguardando retirada, em entrega, entregue; de aguardando aceite também pode ir para cancelado">
     <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
 
@@ -299,6 +428,39 @@ Avaliacao ──► refere por id: pedido, cliente e avaliado (restaurante ou mo
 
   <h3>Objetos compartilhados</h3>
   <p><code>JanelaPrincipal</code> mantém <strong>um único</strong> <code>PedidoRepositorio</code> e <strong>um único</strong> <code>CupomService</code> por execução, e o repositório guarda os pedidos em memória. Assim, o que um perfil altera aparece para o próximo que fizer login. Não crie outras instâncias nas telas novas: receba essas por parâmetro.</p>
+
+  <h3>Os caminhos de cada perfil</h3>
+  <p>A cor indica a camada: <span class="tag ui">ui</span><span class="tag svc">service</span><span class="tag model">model</span></p>
+  <div class="colunas">
+    <div><h3>Cliente faz um pedido</h3>
+    <div class="passos v">
+      <div class="passo ui"><span class="quem">PainelBuscaRestaurantes</span><code>BuscaRestauranteService</code> filtra por nome ou tipo de comida e mostra se está aberto, fechado ou com limite atingido.</div>
+      <div class="passo svc"><span class="quem">MontarPedidoService</span>Inicia o pedido, adiciona itens, aplica ou remove cupom e gera o resumo.</div>
+      <div class="passo svc"><span class="quem">ConfirmarPedidoService</span>Confere o dono do pedido, chama <code>Pedido.confirmar()</code> e grava.</div>
+      <div class="passo model"><span class="quem">Pedido → AGUARDANDO_ACEITE</span>Se alguma validação falhar, nem o status nem o saldo mudam.</div>
+    </div></div>
+    <div><h3>Da cozinha até a porta</h3>
+    <div class="passos v">
+      <div class="passo ui"><span class="quem">PainelPedidosRestaurante</span>Aceitar, recusar ou marcar pronto. Recusar cancela e devolve o valor ao saldo.</div>
+      <div class="passo ui"><span class="quem">PainelMotoboy</span><code>assumirEntrega</code> leva o pedido a <code>EM_ENTREGA</code>.</div>
+      <div class="passo ui"><span class="quem">PainelPedidosCliente</span>O cliente vê o código; o motoboy digita em <code>encerrarEntrega</code>.</div>
+      <div class="passo model"><span class="quem">ENTREGUE</span>Libera a avaliação e entra no extrato do motoboy.</div>
+    </div></div>
+    <div><h3>Restaurante organiza a loja</h3>
+    <div class="passos v">
+      <div class="passo ui"><span class="quem">PainelRestaurante</span>Abas: Cardápio, Funcionamento, Cupons e Pedidos.</div>
+      <div class="passo svc"><span class="quem">CardapioService</span>Cadastra, edita e remove produtos. Se a gravação falhar, restaura o cardápio anterior.</div>
+      <div class="passo svc"><span class="quem">CupomService</span>Cria cupom fixo ou percentual (só em memória, veja os pontos de atenção).</div>
+      <div class="passo model"><span class="quem">Restaurante.configurarFuncionamento()</span>Valida tipo de comida e horas de 0 a 23; a tela grava em <code>usuarios.csv</code>.</div>
+    </div></div>
+    <div><h3>Depois da entrega e conta</h3>
+    <div class="passos v">
+      <div class="passo svc"><span class="quem">AvaliacaoService</span>Só após a entrega, uma avaliação por destinatário, gorjeta só para motoboy.</div>
+      <div class="passo svc"><span class="quem">MotoboyService.gerarExtrato()</span>Soma frete e gorjetas por dia e no total.</div>
+      <div class="passo svc"><span class="quem">ContaService</span>Edita dados, troca a senha e remove a conta.</div>
+      <div class="passo svc"><span class="quem">VerificadorIntegridadeConta</span>Bloqueia a remoção se houver pedido em andamento.</div>
+    </div></div>
+  </div>
 </section>
 
 <section id="telas">
@@ -322,6 +484,13 @@ Avaliacao ──► refere por id: pedido, cliente e avaliado (restaurante ou mo
 
 <section id="dados">
   <h2>9. Persistência</h2>
+  <div class="passos">
+    <div class="passo model"><span class="quem">Objeto Java</span><code>Cliente</code>, <code>Pedido</code>…</div>
+    <div class="passo repo"><span class="quem">serializar()</span>O repositório transforma o objeto em uma linha.</div>
+    <div class="passo repo"><span class="quem">ArmazenamentoArquivo</span>Escreve em um temporário e troca pelo original.</div>
+    <div class="passo"><span class="quem">data/*.csv</span>Na leitura, <code>desserializar()</code> faz o caminho inverso.</div>
+  </div>
+
 <pre><code>Repositorio&lt;T&gt;  (interface: salvar, buscar, listar, remover)
         ▲
         │ implements
@@ -352,6 +521,18 @@ RepositorioArquivo&lt;T&gt;          carregar() e salvarTodos(); subclasse defin
 
 <section id="regras">
   <h2>10. Regras de negócio</h2>
+  <h3>Cálculo do total</h3>
+<pre class="formula"><code><span class="c">// distância "de táxi" entre o restaurante e o endereço de entrega</span>
+km       = |x1 − x2| + |y1 − y2|
+frete    = 5 + 1,5 × km
+subtotal = soma de (preço × quantidade)
+desconto = fixo: min(valor, subtotal)   |   percentual: subtotal × % / 100
+total    = max(0, subtotal − desconto + frete)
+
+<span class="c">// exemplo: restaurante em (2,3), cliente em (5,1), R$ 40 em itens, cupom de 10%</span>
+km = 3 + 2 = 5   frete = 12,50   desconto = 4,00   total = 48,50</code></pre>
+  <h3>Onde cada regra mora</h3>
+
   <div class="scroll"><table>
     <tr><th>Regra</th><th>Onde está</th></tr>
     <tr><td>Frete = R$ 5,00 + R$ 1,50 × distância. A distância é <code>|x1−x2| + |y1−y2|</code> (Manhattan).</td><td><code>Cobranca</code>, <code>Endereco</code></td></tr>
@@ -405,19 +586,757 @@ RepositorioArquivo&lt;T&gt;          carregar() e salvarTodos(); subclasse defin
   </div>
 </section>
 
+<section id="uml">
+  <h2>13. Diagramas UML</h2>
+  <p>Diagramas de classes por assunto, com atributos e métodos principais. Escolha uma aba e use o zoom. É a única parte da página que precisa de internet.</p>
+  <div class="notation">
+    <div><code>+ − ~</code> público · privado · pacote</div>
+    <div><code>◁──</code> herança (extends)</div>
+    <div><code>◁┄┄</code> realização (implements)</div>
+    <div><code>◆──</code> composição</div>
+    <div><code>──&gt;</code> associação</div>
+    <div><code>┄┄&gt;</code> dependência (usa)</div>
+  </div>
+
+  <div class="uml-tabs" role="tablist">
+    <button class="active" data-tab="u-model">Usuários e cardápio</button>
+    <button data-tab="u-ped">Pedido e cupons</button>
+    <button data-tab="u-svc">Serviços</button>
+    <button data-tab="u-repo">Repositórios</button>
+    <button data-tab="u-ui">Interface gráfica</button>
+    <button data-tab="u-exc">Exceções</button>
+    <button data-tab="u-all">Visão geral (pacotes)</button>
+  </div>
+
+  <div class="zoom">Zoom: <button data-z="-1">−</button><button data-z="0">ajustar à largura</button><button data-z="1">+</button><span id="zoomPct"></span> · arraste a barra de rolagem para navegar</div>
+
+  <div id="u-model" class="uml-panel active">
+<pre class="mermaid">
+classDiagram
+direction TB
+class Usuario {
+  &lt;&lt;abstract&gt;&gt;
+  -int id
+  -String nome
+  -String email
+  -String senha
+  -Endereco endereco
+  -int proximoID$
+  +Usuario(nome, email, senha, endereco)
+  #Usuario(id, nome, email, senha, endereco)
+  +descreverPerfil()* String
+  +getId() int
+  +getNome() / getEmail() / getSenha() String
+  +getEndereco() Endereco
+  +setNome() / setEmail() / setSenha() / setEndereco()
+  +equals() / hashCode()
+}
+class Cliente {
+  &lt;&lt;final&gt;&gt;
+  -String cpf
+  -double saldo
+  +getCpf() String
+  +setCpf(String) void
+  +getSaldo() double
+  +adicionarCredito(double valor) void
+  +temSaldoPara(double valor) boolean
+  +debitar(double valor) void
+  +descreverPerfil() String
+}
+class Restaurante {
+  &lt;&lt;final&gt;&gt;
+  -String cnpj
+  -String tipoComida
+  -int horaAbertura
+  -int horaFechamento
+  -boolean aberto
+  -int limitePedidos
+  -List~Avaliacao~ avaliacoes
+  -List~Secao~ cardapio
+  -List~Pedido~ pedidos
+  +getCardapio() List~Secao~
+  +copiarCardapio() List~Secao~
+  +substituirCardapio(List~Secao~) void
+  +getPratosDoDia() List~Produto~
+  +adicionarSecao(String nome) void
+  +adicionarProduto(String secao, Produto p) void
+  +editarProduto(String secao, Produto atual, Produto novo) void
+  +removerProduto(String secao, Produto p) void
+  +definirPratoDoDia(String secao, Produto p, boolean b) void
+  +estaDisponivel(Produto) boolean
+  +configurarFuncionamento(tipo, abertura, fechamento, aberto) void
+  +validarRecebimentoPedido() void
+  +validarAceitePedido() void
+  +getPedidosEmPreparo() int
+  +setLimitePedidos(int) void
+  +limiteAtingido() boolean
+  +getPedidos() List~Pedido~
+  +descreverPerfil() String
+  +getters / setters()
+}
+class Motoboy {
+  &lt;&lt;final&gt;&gt;
+  -String cpf
+  -boolean disponivel
+  -double freteMinimo
+  -int volumeMaximo
+  -List~Avaliacao~ avaliacoes
+  +atualizarPreferencias(disponivel, freteMinimo, volumeMaximo) void
+  +isDisponivel() boolean
+  +getFreteMinimo() double
+  +getVolumeMaximo() int
+  +descreverPerfil() String
+  +getters / setters()
+}
+class Avaliavel {
+  &lt;&lt;interface&gt;&gt;
+  +adicionarAvaliacao(Avaliacao a) void
+  +getAvaliacoes() List~Avaliacao~
+  +calcularMediaAvaliacoes() double
+  +formatarNomeComMedia(String, Avaliavel)$ String
+}
+class RestauranteConsultavel {
+  &lt;&lt;interface&gt;&gt;
+  +getId() int
+  +getNome() String
+  +getTipoComida() String
+  +isAberto() boolean
+  +getLimitePedidos() int
+}
+class Avaliacao {
+  -int MENOR_NOTA$ = 1
+  -int MAIOR_NOTA$ = 5
+  -int nota
+  -String comentario
+  -LocalDateTime horario
+  -int pedidoId
+  -int clienteId
+  -int avaliadoId
+  -double gorjeta
+  +Avaliacao(nota, comentario, pedidoId, clienteId, avaliadoId)
+  +getNota() int
+  +getComentario() String
+  +getHorario() LocalDateTime
+  +getGorjeta() double
+  +getPedidoId() / getClienteId() / getAvaliadoId() int
+}
+class Endereco {
+  -int x
+  -int y
+  +getX() int
+  +getY() int
+  +calculaDistanciaEmKm(Endereco a, Endereco b)$ double
+}
+class Secao {
+  -String nome
+  -List~Produto~ produtos
+  +getNome() String
+  +getProdutos() List~Produto~
+  ~adicionarProduto(Produto) void
+  ~editarProduto(Produto atual, Produto novo) void
+  ~removerProduto(Produto) void
+  ~definirPratoDoDia(Produto, boolean) void
+}
+class Produto {
+  -int proximoId$
+  -int id
+  -String nome
+  -String descricao
+  -double preco
+  -boolean disponivel
+  -boolean pratoDoDia
+  -Restaurante restaurante
+  +getId() int
+  +getNome() / getDescricao() String
+  +getPreco() double
+  +isDisponivel() boolean
+  +isPratoDoDia() boolean
+  +getRestaurante() Restaurante
+}
+class ItemConsultavel {
+  &lt;&lt;interface&gt;&gt;
+  +getNome() String
+  +getDescricao() String
+  +getPreco() double
+  +isDisponivel() boolean
+  +isPratoDoDia() boolean
+  +getSecao() Secao
+  +getNomeSecao() String
+}
+class EntradaCardapio {
+  -int restauranteId
+  -Secao secao
+  -Produto produto
+  +getId() int
+  +getRestauranteId() int
+  +getProduto() Produto
+  +getSecao() Secao
+  +registrarProdutoNaSecao() void
+  +toString() String
+}
+
+Usuario &lt;|-- Cliente
+Usuario &lt;|-- Restaurante
+Usuario &lt;|-- Motoboy
+Avaliavel &lt;|.. Restaurante
+Avaliavel &lt;|.. Motoboy
+RestauranteConsultavel &lt;|.. Restaurante
+Usuario --> "1" Endereco : endereco
+Restaurante "1" o-- "0..*" Avaliacao : avaliacoes
+Motoboy "1" o-- "0..*" Avaliacao : avaliacoes
+Restaurante "1" *-- "0..*" Secao : cardapio
+Secao "1" *-- "0..*" Produto : produtos
+Produto --> "0..1" Restaurante : restaurante
+ItemConsultavel &lt;|.. EntradaCardapio
+EntradaCardapio --> "1" Produto : produto
+EntradaCardapio --> "1" Secao : secao
+</pre>
+    <p class="uml-note"><code>Avaliacao</code> guarda apenas ids (pedido, cliente, avaliado), não referências. A gorjeta só é aceita quando o avaliado é <code>Motoboy</code> (validado em <code>AvaliacaoService</code>). Construtores de <code>Produto</code>, <code>Secao</code>, <code>Avaliacao</code> e os setters de CPF/CNPJ lançam <code>ValidacaoException</code>. Os construtores com <code>int id</code> existem para a persistência recriar objetos com o id salvo.</p>
+  </div>
+
+  <div id="u-ped" class="uml-panel">
+<pre class="mermaid">
+classDiagram
+direction TB
+class Pedido {
+  &lt;&lt;final&gt;&gt;
+  -int proximoId$
+  -int id
+  -String codigoEntrega
+  -List~Item~ itens
+  -Cliente cliente
+  -Restaurante restaurante
+  -Motoboy motoboy
+  -Cupom cupom
+  -Endereco endereco
+  -SituacaoPedido situacao
+  -double valorCobrado
+  -LocalDate dataEntrega
+  +Pedido(Cliente, Endereco, Restaurante)
+  +addItem(Item) void
+  +alterarQuantidade(Produto, int) void
+  +removerItem(Produto) void
+  +getVolume() int
+  +getSubtotal() double
+  +getFrete() double
+  +getDesconto() double
+  +getTotal() double
+  +confirmar(Cliente pagante, LocalDate hoje) void
+  +aceitarPedido(Restaurante) void
+  +recusarPedido(Restaurante) void
+  +avancarPedido(Usuario responsavel) void
+  +retirarPedido(Motoboy) void
+  +aplicarCupom(Cupom, LocalDate) void
+  +removerCupom() void
+  +getCodigoEntrega(Usuario solicitante) String
+  +confereCodigoEntrega(String) boolean
+  +getStatus() StatusPedido
+  +getValorCobrado() double
+  +getDataEntrega() LocalDate
+}
+class Item {
+  -Produto produto
+  -int quantidade
+  +getProduto() Produto
+  +getPrecoUnitario() double
+  +getPreco() double
+  +getQuantidade() int
+}
+class SituacaoPedido {
+  -StatusPedido status
+  +avancarStatus(Usuario responsavel) void
+  +recusarPedido() void
+  +getStatus() StatusPedido
+}
+class StatusPedido {
+  &lt;&lt;enumeration&gt;&gt;
+  PREENCHENDO_PEDIDO
+  AGUARDANDO_ACEITE
+  EM_PREPARO
+  AGUARDANDO_RETIRADA
+  EM_ENTREGA
+  ENTREGUE
+  CANCELADO
+  +getTipoResponsavel() Class
+  +getProximo() StatusPedido
+  +pedidoFinalizado() boolean
+  +pedidoCancelado() boolean
+}
+class ResumoPedido {
+  &lt;&lt;final&gt;&gt;
+  -List~LinhaResumo~ linhas
+  -double valorItens
+  -String codigoCupom
+  -double desconto
+  -double frete
+  -double total
+  +de(Pedido)$ ResumoPedido
+  +temCupom() boolean
+  +toString() String
+}
+class LinhaResumo {
+  -String produto
+  -int quantidade
+  -double precoUnitario
+  -double subtotal
+}
+class Cobranca {
+  &lt;&lt;final&gt;&gt;
+  +calculaFrete(Endereco a, Endereco b)$ double
+}
+class Descontavel {
+  &lt;&lt;interface&gt;&gt;
+  +calcularDesconto(BigDecimal subtotal) BigDecimal
+}
+class Cupom {
+  &lt;&lt;abstract&gt;&gt;
+  -String codigo
+  -String restauranteId
+  -LocalDate validade
+  +normalizarCodigo(String)$ String
+  +getTipo()* String
+  +getValor()* BigDecimal
+  +estaVigente(LocalDate) boolean
+  +pertenceAoRestaurante(String) boolean
+  +aplicar(idRestaurante, subtotal, hoje) BigDecimal
+}
+class CupomFixo {
+  -BigDecimal valor
+  +calcularDesconto(BigDecimal) BigDecimal
+}
+class CupomPercentual {
+  -BigDecimal percentual
+  +calcularDesconto(BigDecimal) BigDecimal
+}
+class Cliente { &lt;&lt;final&gt;&gt; }
+class Restaurante { &lt;&lt;final&gt;&gt; }
+class Motoboy { &lt;&lt;final&gt;&gt; }
+class Produto
+class Endereco
+
+Pedido "1" *-- "0..*" Item : itens
+Pedido "1" *-- "1" SituacaoPedido : situacao
+SituacaoPedido --> "1" StatusPedido : status
+Item --> "1" Produto : produto
+Pedido --> "1" Cliente : cliente
+Pedido --> "1" Restaurante : restaurante
+Pedido --> "0..1" Motoboy : motoboy
+Pedido --> "0..1" Cupom : cupom
+Pedido --> "1" Endereco : endereco entrega
+Pedido ..> Cobranca : calculaFrete()
+Pedido ..> ResumoPedido : gerado por ResumoPedido.de()
+ResumoPedido *-- "0..*" LinhaResumo
+Restaurante --> "0..*" Pedido : registrarPedido()
+Descontavel &lt;|.. Cupom
+Cupom &lt;|-- CupomFixo
+Cupom &lt;|-- CupomPercentual
+</pre>
+    <p class="uml-note"><code>Pedido.confirmar</code> é o único jeito de sair de <code>PREENCHENDO_PEDIDO</code>. <code>avancarPedido</code> recusa avançar com itens vazios, sem pagar ou sem motoboy (para isso existe <code>retirarPedido</code>). <code>SituacaoPedido.avancarStatus</code> confere se o tipo do responsável bate com <code>StatusPedido.getTipoResponsavel()</code>.</p>
+  </div>
+
+  <div id="u-svc" class="uml-panel">
+<pre class="mermaid">
+classDiagram
+direction LR
+class CadastroService {
+  +cadastrarCliente(...) Cliente
+  +cadastrarRestaurante(...) Restaurante
+  +cadastrarMotoboy(...) Motoboy
+}
+class AutenticacaoService {
+  -Usuario usuarioLogado
+  +entrar(email, senha) Usuario
+  +sair() void
+  +getUsuarioLogado() Usuario
+}
+class ContaService {
+  +editarDadosComuns(...) Usuario
+  +editarCliente(...) Cliente
+  +editarRestaurante(...) Restaurante
+  +editarMotoboy(...) Motoboy
+  +alterarSenha(usuario, atual, nova) void
+  +removerConta(usuario) void
+  +removerContaLogada() void
+}
+class VerificadorIntegridadeConta {
+  &lt;&lt;interface&gt;&gt;
+  +validarPermissaoRemocao(Usuario) void
+  +porRepositoriosArquivo(...)$ VerificadorIntegridadeConta
+}
+class ClienteService {
+  +consultarSaldo(Cliente) double
+  +adicionarCredito(Cliente, double) void
+  +adicionarCreditoEPersistir(Cliente, double) void
+}
+class BuscaRestauranteService {
+  +validarAcessoCliente(Usuario) void
+  +buscar(...) List~ResultadoBusca~
+  +buscarComMensagem(...) RespostaBusca
+}
+class FonteRestaurantes {
+  &lt;&lt;interface&gt;&gt;
+}
+class MontarPedidoService {
+  +iniciarPedido(Usuario, Restaurante, Endereco) Pedido
+  +adicionarItem(...) void
+  +alterarQuantidade(...) void
+  +removerItem(...) void
+  +aplicarCupom(Usuario, Pedido, String codigo) Cupom
+  +removerCupom(...) void
+  +gerarResumo(Usuario, Pedido) ResumoPedido
+}
+class FonteCupons {
+  &lt;&lt;interface&gt;&gt;
+}
+class ConfirmarPedidoService {
+  +confirmar(Usuario, Pedido) ResumoPedido
+}
+class PedidosClienteService {
+  +listar(Usuario, Collection~Pedido~) List~Pedido~
+  +aguardaAcaoCliente(Pedido) boolean
+}
+class CodigoEntregaService {
+  +exibirCodigoEntrega(Usuario, Pedido) String
+}
+class AvaliacaoService {
+  +avaliar(...) Avaliacao
+}
+class CardapioService {
+  +carregar(Restaurante) void
+  +cadastrar(...) Produto
+  +editar(...) void
+  +remover(...) void
+}
+class CupomService {
+  +criarCupomFixo(...) Cupom
+  +criarCupomPercentual(...) Cupom
+  +buscarParaPedido(restauranteId, codigo, hoje) Cupom
+  +listarPorRestaurante(String) List~Cupom~
+  +carregar(Collection~Cupom~) void
+}
+class PedidosRestauranteService {
+  +listar(Restaurante) List~Pedido~
+  +aceitar(Restaurante, Pedido) void
+  +recusar(Restaurante, Pedido) void
+  +marcarPronto(Restaurante, Pedido) void
+}
+class MotoboyService {
+  +validarAcessoMotoboy(Usuario) void
+  +listarPedidosDisponiveis(...) List~PedidoDisponivel~
+  +assumirEntrega(Usuario, Pedido) void
+  +encerrarEntrega(Usuario, Pedido, codigo) void
+  +gerarExtrato(...) ExtratoEntregas
+  +listarPedidosDoMotoboy(...) List~PedidoMotoboy~
+}
+class Repositorio~T~ {
+  &lt;&lt;interface&gt;&gt;
+}
+
+CadastroService ..> Repositorio : grava usuário
+AutenticacaoService --> "0..*" Usuario
+CadastroService --> "0..*" Usuario
+ContaService --> AutenticacaoService
+ContaService --> VerificadorIntegridadeConta
+ContaService --> Repositorio
+ClienteService --> Repositorio
+ConfirmarPedidoService --> Repositorio : pedidos, usuários
+PedidosRestauranteService --> Repositorio
+AvaliacaoService --> Repositorio
+AvaliacaoService ..> Avaliacao : cria
+MontarPedidoService --> FonteCupons
+CupomService ..> FonteCupons : a UI passa cupons::listarTodos
+BuscaRestauranteService --> FonteRestaurantes
+MontarPedidoService ..> Pedido
+ConfirmarPedidoService ..> Pedido
+MotoboyService ..> Pedido
+PedidosRestauranteService ..> Pedido
+PedidosClienteService ..> Pedido
+CodigoEntregaService ..> Pedido
+CardapioService ..> Restaurante
+</pre>
+    <p class="uml-note"><code>CadastroService</code> e <code>AutenticacaoService</code> recebem a <b>mesma</b> lista de usuários para que quem se cadastra consiga entrar. Quase todos os serviços aceitam um <code>Repositorio</code> para persistir e têm um construtor sem repositório (dados só em memória). <code>ResultadoBusca</code>, <code>RespostaBusca</code>, <code>PedidoDisponivel</code>, <code>ExtratoEntregas</code>, <code>ItemExtratoEntrega</code> e <code>PedidoMotoboy</code> são classes internas imutáveis para entregar dados prontos à tela.</p>
+  </div>
+
+  <div id="u-repo" class="uml-panel">
+<pre class="mermaid">
+classDiagram
+direction TB
+class Repositorio~T~ {
+  &lt;&lt;interface&gt;&gt;
+  +salvar(T) void
+  +buscar(int id) T
+  +listar() List~T~
+  +remover(int id) void
+}
+class RepositorioArquivo~T~ {
+  &lt;&lt;abstract&gt;&gt;
+  -Path arquivo
+  #serializar(T)* String
+  #desserializar(String[])* T
+  +carregar() List~T~
+  +salvarTodos(Collection) void
+  +getArquivo() Path
+}
+class RepositorioArquivoPorId~T~ {
+  &lt;&lt;abstract&gt;&gt;
+  #idDe(T)* int
+  #validarAntesDeSalvar(T, List) void
+  +salvar(T) void
+  +buscar(int) T
+  +listar() List~T~
+  +remover(int) void
+}
+class UsuarioRepositorio
+class CardapioRepositorio {
+  +carregarDoRestaurante(int) List~EntradaCardapio~
+  +carregarSecoesDoRestaurante(int) List~Secao~
+  +salvarCardapioDoRestaurante(Restaurante) void
+}
+class PedidoRepositorio {
+  +salvarTodos(Collection~Pedido~) void
+}
+class AvaliacaoRepositorio {
+  +vincular(avaliacoes, usuarios)$ void
+  +coletar(usuarios)$ List~Avaliacao~
+}
+class CupomRepositorio
+class PedidoItemRepositorio {
+  +carregarPorPedido(cardapio) Map
+  +salvarItensDe(Collection~Pedido~) void
+}
+class ArmazenamentoArquivo {
+  &lt;&lt;final&gt;&gt;
+  +caminhoPadrao(String)$ Path
+  +lerLinhas(Path)$ List~String~
+  +escreverLinhas(Path, List)$ void
+}
+class LinhaArquivo {
+  &lt;&lt;final&gt;&gt;
+  +montar(Object...)$ String
+  +dividir(String)$ String[]
+}
+class PersistenciaException
+
+Repositorio &lt;|.. RepositorioArquivoPorId
+RepositorioArquivo &lt;|-- RepositorioArquivoPorId
+RepositorioArquivoPorId &lt;|-- UsuarioRepositorio
+RepositorioArquivoPorId &lt;|-- CardapioRepositorio
+RepositorioArquivoPorId &lt;|-- PedidoRepositorio
+RepositorioArquivo &lt;|-- AvaliacaoRepositorio
+RepositorioArquivo &lt;|-- CupomRepositorio
+RepositorioArquivo &lt;|-- PedidoItemRepositorio
+PedidoRepositorio --> PedidoItemRepositorio : itens
+PedidoRepositorio ..> CupomService : resolve cupom
+PedidoRepositorio ..> UsuarioRepositorio : usa usuários carregados
+PedidoRepositorio ..> CardapioRepositorio : usa cardápio carregado
+RepositorioArquivo ..> ArmazenamentoArquivo
+RepositorioArquivo ..> LinhaArquivo
+RepositorioArquivo ..> PersistenciaException : lança
+</pre>
+    <p class="uml-note">Um <code>PedidoRepositorio</code> precisa dos usuários e do cardápio já carregados, porque o CSV guarda só ids. Os arquivos ficam em <code>data/</code> (<code>ArmazenamentoArquivo.caminhoPadrao</code>).</p>
+  </div>
+
+  <div id="u-ui" class="uml-panel">
+<pre class="mermaid">
+classDiagram
+direction LR
+class Main {
+  +main(String[] args)$ void
+}
+class JanelaPrincipal {
+  -JFrame janela
+  -int LARGURA = 1280$
+  -int ALTURA = 800$
+  -CupomService cupons
+  +configurarFluxoLogin(AutenticacaoService, CadastroService) void
+  +desenha() void
+  +mostrarTela(JPanel) void
+  +abrirAreaDoUsuario(Usuario) void
+  +abrirGerenciamentoConta(Usuario) void
+}
+class TelaLogin { +entrar() void }
+class TelaCadastro { +cadastrar() void }
+class PainelGerenciamentoConta
+class PainelCliente {
+  +PainelCliente(Cliente, Repositorio, usuarios, CupomService)
+}
+class PainelBuscaRestaurantes
+class PainelNovoPedidoCliente {
+  +aplicarCupom() void
+  +removerCupom() void
+}
+class PainelPedidosCliente
+class PainelAvaliacaoCliente
+class PainelSaldoCliente
+class PainelRestaurante
+class PainelCardapioRestaurante
+class PainelFuncionamentoRestaurante
+class PainelCuponsRestaurante
+class PainelPedidosRestaurante
+class PainelMotoboy
+class EntrarListener
+class AbrirCadastroListener
+class CadastrarContaListener
+class AlterarPerfilListener
+class VoltarLoginListener
+class JPanel { &lt;&lt;Swing&gt;&gt; }
+
+Main ..> JanelaPrincipal : cria
+Main ..> UsuarioRepositorio : carrega usuários
+Main ..> AutenticacaoService
+Main ..> CadastroService
+JanelaPrincipal ..> TelaLogin : cria
+JanelaPrincipal ..> PainelCliente : cria
+JanelaPrincipal ..> PainelRestaurante : cria
+JanelaPrincipal ..> PainelMotoboy : cria
+JanelaPrincipal ..> PainelGerenciamentoConta : cria
+JanelaPrincipal ..> ContaService
+JanelaPrincipal ..> CupomService : um por sessão
+PainelCliente ..> CupomService : cupons do pedido
+PainelRestaurante ..> CupomService : cria cupons
+TelaLogin ..> TelaCadastro
+TelaCadastro ..> TelaLogin
+EntrarListener --> TelaLogin
+AbrirCadastroListener --> TelaLogin
+CadastrarContaListener --> TelaCadastro
+AlterarPerfilListener --> TelaCadastro
+VoltarLoginListener --> TelaCadastro
+PainelCliente *-- PainelBuscaRestaurantes : aba Restaurantes e Cardápio
+PainelCliente *-- PainelNovoPedidoCliente : aba Novo Pedido
+PainelCliente *-- PainelPedidosCliente : aba Meus Pedidos
+PainelCliente *-- PainelAvaliacaoCliente : aba Avaliação
+PainelCliente *-- PainelSaldoCliente : aba Saldo
+PainelRestaurante *-- PainelCardapioRestaurante : aba Cardápio
+PainelRestaurante *-- PainelFuncionamentoRestaurante : aba Funcionamento
+PainelRestaurante *-- PainelCuponsRestaurante : aba Cupons
+PainelRestaurante *-- PainelPedidosRestaurante : aba Pedidos
+JPanel &lt;|-- TelaLogin
+JPanel &lt;|-- TelaCadastro
+JPanel &lt;|-- PainelCliente
+JPanel &lt;|-- PainelRestaurante
+JPanel &lt;|-- PainelMotoboy
+JPanel &lt;|-- PainelGerenciamentoConta
+</pre>
+    <p class="uml-note">Todas as classes <code>Painel*</code> e <code>Tela*</code> estendem <code>JPanel</code> (só as principais aparecem ligadas). <code>PainelMotoboy</code> tem as abas Preferências, Entregas Disponíveis, Meus Pedidos e Extrato. As abas de <code>PainelCliente</code> e <code>PainelRestaurante</code> chamam os serviços mostrados na aba “Serviços”.</p>
+  </div>
+
+  <div id="u-exc" class="uml-panel">
+<pre class="mermaid">
+classDiagram
+direction TB
+class Exception { &lt;&lt;Java&gt;&gt; }
+class RuntimeException { &lt;&lt;Java&gt;&gt; }
+class RufoodException
+class ValidacaoException
+class PersistenciaException { &lt;&lt;final&gt;&gt; }
+class RestauranteFechadoException
+class LimitePedidosException
+class SaldoInsuficienteException
+class CupomInvalidoException
+class CodigoEntregaInvalidoException
+class AcessoNegadoException
+class RemocaoContaException
+class ItemInvalidoException
+class QuantidadeInvalidaException
+class QuantidadeNegativaException
+class AvancoStatusNegadoException
+class AdicaoItemNegadaException
+class AlteracaoPedidoNegadaException
+class RecusaDoPedidoNegadaException
+class PedidoFinalizadoException
+
+Exception &lt;|-- RufoodException
+Exception &lt;|-- ItemInvalidoException
+Exception &lt;|-- RuntimeException
+RufoodException &lt;|-- ValidacaoException
+RufoodException &lt;|-- PersistenciaException
+RufoodException &lt;|-- RestauranteFechadoException
+RufoodException &lt;|-- LimitePedidosException
+RufoodException &lt;|-- SaldoInsuficienteException
+RufoodException &lt;|-- CupomInvalidoException
+RufoodException &lt;|-- CodigoEntregaInvalidoException
+RufoodException &lt;|-- AcessoNegadoException
+RufoodException &lt;|-- RemocaoContaException
+RuntimeException &lt;|-- QuantidadeInvalidaException
+QuantidadeInvalidaException &lt;|-- QuantidadeNegativaException
+RuntimeException &lt;|-- AvancoStatusNegadoException
+RuntimeException &lt;|-- AdicaoItemNegadaException
+RuntimeException &lt;|-- AlteracaoPedidoNegadaException
+RuntimeException &lt;|-- RecusaDoPedidoNegadaException
+RuntimeException &lt;|-- PedidoFinalizadoException
+</pre>
+    <p class="uml-note">As exceções verificadas vêm de <code>RufoodException</code> (a UI captura e mostra a mensagem). As <code>RuntimeException</code> sinalizam operações proibidas pelo estado do pedido.</p>
+  </div>
+
+  <div id="u-all" class="uml-panel">
+<pre class="mermaid">
+flowchart TB
+  subgraph ui["com.rufood.ui + controller"]
+    Main; JanelaPrincipal; Telas["TelaLogin / TelaCadastro"]; Paineis["Painel* (Cliente, Restaurante, Motoboy, Conta)"]; Listeners["*Listener"]
+  end
+  subgraph service["com.rufood.service"]
+    Servicos["Cadastro, Autenticacao, Conta, Cliente, Busca, MontarPedido, ConfirmarPedido, PedidosCliente, PedidosRestaurante, CodigoEntrega, Avaliacao, Cardapio, Cupom, Motoboy"]
+  end
+  subgraph model["com.rufood.model"]
+    Modelo["Usuario, Cliente, Restaurante, Motoboy, Pedido, Item, Situacao/StatusPedido, Cupom*, Produto, Secao, Avaliacao, ..."]
+  end
+  subgraph repository["com.rufood.repository"]
+    Repos["Repositorio, RepositorioArquivo*, Usuario/Cardapio/Pedido/Cupom/Avaliacao/PedidoItem Repositorio"]
+  end
+  subgraph util["com.rufood.util"]
+    Util["Validador, LinhaArquivo"]
+  end
+  subgraph exception["com.rufood.exception"]
+    RufoodException
+  end
+  data[("data/*.csv")]
+  ui -->|usa| service
+  ui -->|usa| model
+  ui -->|cria| repository
+  service -->|usa| model
+  service -->|persiste em| repository
+  repository -->|reconstrói| model
+  repository -->|lê/grava| data
+  service -->|usa| util
+  model -->|usa| util
+  repository -->|usa| util
+  ui -.->|trata| exception
+  service -.->|lança| exception
+  model -.->|lança| exception
+  util -.->|lança| exception
+  repository -.->|lança| exception
+</pre>
+    <p class="uml-note">A interface chama os serviços (login, cadastro, pedidos, motoboy etc.). <code>repository</code> depende de <code>service.CupomService</code> para resolver cupons ao carregar pedidos, e <code>service</code> depende de <code>repository</code> para gravar; é um ciclo de pacotes que vale ter em mente.</p>
+  </div>
+
+  <div class="offline" id="offline">Não foi possível carregar o Mermaid (precisa de internet para buscar <code>cdn.jsdelivr.net</code>). O texto acima de cada diagrama é a definição em Mermaid e pode ser colado em <code>mermaid.live</code>.</div>
+</section>
+
 <section id="atencao">
-  <h2>13. Pontos de atenção</h2>
+  <h2>14. Pontos de atenção</h2>
+  <h3>Situação das peças</h3>
+  <div class="scroll"><table>
+    <tr><th>Peça</th><th>Situação</th><th>Observação</th></tr>
+    <tr><td>Login, cadastro e conta</td><td><span class="st ok">pronto</span></td><td>Entrar, criar conta, editar dados, trocar senha e excluir.</td></tr>
+    <tr><td>Perfil Cliente</td><td><span class="st ok">pronto</span></td><td>Busca, novo pedido, acompanhamento com código, avaliação e saldo.</td></tr>
+    <tr><td>Perfil Restaurante</td><td><span class="st ok">pronto</span></td><td>Cardápio com prato do dia, funcionamento e pedidos.</td></tr>
+    <tr><td>Perfil Motoboy</td><td><span class="st ok">pronto</span></td><td>Preferências, entregas disponíveis, meus pedidos e extrato.</td></tr>
+    <tr><td>Cupons</td><td><span class="st at">atenção</span></td><td>Criar e aplicar funciona, mas os novos não são gravados.</td></tr>
+    <tr><td>Persistência em CSV</td><td><span class="st ok">pronto</span></td><td>Seis arquivos em <code>data/</code>, com dados de demonstração.</td></tr>
+    <tr><td>Testes automatizados</td><td><span class="st at">atenção</span></td><td>A suíte foi removida do repositório na versão final.</td></tr>
+  </table></div>
+  <h3>Detalhes</h3>
   <p>Limitações do código atual que vale conhecer antes de mexer.</p>
   <div class="card warn"><h3>Cupons criados na tela não são salvos</h3><p><code>PainelCuponsRestaurante</code> só registra no <code>CupomService</code> em memória; nada chama <code>CupomRepositorio.salvarTodos</code>. O cupom some ao fechar o app. Pela leitura do código, se um pedido usar esse cupom, a próxima carga de <code>pedidos.csv</code> falha com "cupom não encontrado".</p></div><br>
   <div class="card warn"><h3>Horário de funcionamento é só informativo</h3><p>Abertura e fechamento são salvos, mas a validação do pedido olha apenas a caixa "Aberto".</p></div><br>
   <div class="card warn"><h3>Caminhos dos arquivos não são uniformes</h3><p>Usuários e cardápio usam <code>ArmazenamentoArquivo.caminhoPadrao</code>, que também funciona a partir da pasta pai. Os demais usam <code>data/</code> direto. Rode sempre da raiz.</p></div><br>
   <div class="card warn"><h3>Senhas em texto puro</h3><p>Ficam legíveis em <code>usuarios.csv</code>. Aceitável num trabalho acadêmico, não em produção.</p></div><br>
   <div class="card warn"><h3>Sem testes no repositório</h3><p>O <code>pom.xml</code> declara JUnit, mas não há <code>src/test</code>. Verifique mudanças com <code>mvn compile</code> e testando o fluxo na interface.</p></div><br>
-  <div class="card warn"><h3>Detalhes menores</h3><p>O README aponta para <code>docs/documentacao.md</code>, que não existe (há o <code>docs/documentacao.pdf</code>). A edição de conta exige frete mínimo maior que zero, enquanto <code>Motoboy</code> aceita zero. Vários construtores sobrecarregados em serviços e painéis não são o caminho usado pelo app: siga a partir de <code>JanelaPrincipal</code>.</p></div>
+  <div class="card warn"><h3>Detalhes menores</h3><p>O argumento <code>--restaurante-demo</code> abre um restaurante em memória, sem login, só para visualizar a tela. O README aponta para <code>docs/documentacao.md</code>, que não existe (há o <code>docs/documentacao.pdf</code>). A edição de conta exige frete mínimo maior que zero, enquanto <code>Motoboy</code> aceita zero. Vários construtores sobrecarregados em serviços e painéis não são o caminho usado pelo app: siga a partir de <code>JanelaPrincipal</code>.</p></div>
 </section>
 
 <section id="comecar">
-  <h2>14. Por onde começar</h2>
+  <h2>15. Por onde começar</h2>
   <h3>Ordem de leitura sugerida</h3>
   <ol>
     <li><code>Main.java</code> e <code>ui/JanelaPrincipal.java</code>: como tudo é montado.</li>
@@ -445,5 +1364,84 @@ RepositorioArquivo&lt;T&gt;          carregar() e salvarTodos(); subclasse defin
 
 </main>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  // Abas do UML
+  document.querySelectorAll('.uml-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.uml-tabs button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.uml-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(btn.dataset.tab);
+      panel.classList.add('active');
+      renderPanel(panel);
+    });
+  });
+
+  // Renderiza só a aba visível (o Mermaid erra o tamanho em elementos ocultos)
+  async function renderPanel(panel) {
+    if (!window.mermaid) return;
+    const nodes = panel.querySelectorAll('pre.mermaid:not([data-processed])');
+    if (nodes.length) {
+      await mermaid.run({ nodes });
+      // na primeira exibição, ajusta o diagrama à largura (sem ficar pequeno demais para ler)
+      const desenho = panel.querySelector('svg');
+      zoom = Math.max(0.45, Math.min(1, (panel.clientWidth - 34) / desenho.viewBox.baseVal.width));
+    }
+    applyZoom(panel);
+  }
+
+  // Zoom: escala relativa ao tamanho natural do SVG (viewBox)
+  let zoom = 0.7;
+  function applyZoom(panel) {
+    panel.querySelectorAll('svg').forEach(svg => {
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      if (!vb || !vb.width) return;
+      svg.style.width = (vb.width * zoom) + 'px';
+      svg.removeAttribute('height');
+    });
+    document.getElementById('zoomPct').textContent = Math.round(zoom * 100) + '%';
+  }
+  document.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => {
+    const panel = document.querySelector('.uml-panel.active');
+    const z = +b.dataset.z;
+    if (z === 0) {
+      const svg = panel.querySelector('svg');
+      if (svg) zoom = (panel.clientWidth - 34) / svg.viewBox.baseVal.width;
+    } else {
+      zoom = Math.max(0.3, Math.min(3, zoom * (z > 0 ? 1.25 : 0.8)));
+    }
+    applyZoom(panel);
+  }));
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#fff7ef', primaryBorderColor: '#d9762b', primaryTextColor: '#1f2328',
+        lineColor: '#7a818b', fontFamily: 'system-ui, sans-serif', fontSize: '14px'
+      },
+      class: { useMaxWidth: false },
+      flowchart: { useMaxWidth: true }
+    });
+    renderPanel(document.querySelector('.uml-panel.active'));
+  } else {
+    document.getElementById('offline').style.display = 'block';
+  }
+
+  // marca no menu a seção que está sendo lida
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  function marcarSecao() {
+    let atual = links[0];
+    links.forEach(a => {
+      if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top < 140) atual = a;
+    });
+    links.forEach(a => a.classList.toggle('ativo', a === atual));
+  }
+  addEventListener('scroll', marcarSecao, { passive: true });
+  marcarSecao();
+</script>
 </body>
 </html>
