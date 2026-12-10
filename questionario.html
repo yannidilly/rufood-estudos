@@ -59,10 +59,10 @@ const perguntas = [
     "codigo": "public abstract class Usuario {\n    ...\n    public abstract String descreverPerfil();\n}",
     "arquivo": "model/Usuario.java",
     "opcoes": [
-      "Para que seus atributos possam ser acessados diretamente por qualquer classe",
-      "Porque não faz sentido criar um \"usuário genérico\": ela reúne o que é comum e obriga cada subclasse a implementar descreverPerfil()",
-      "Porque classes abstratas executam mais rápido que classes comuns",
-      "Para impedir que outras classes herdem dela"
+      "Para permitir que as subclasses acessem diretamente todos os atributos privados",
+      "Para reunir o que é comum e obrigar cada subclasse a definir descreverPerfil()",
+      "Porque classes abstratas são executadas mais rapidamente que as classes comuns",
+      "Para impedir que qualquer outra classe do projeto consiga herdar de Usuario"
     ],
     "certa": 1,
     "explicacao": "Uma classe abstrata não pode ser instanciada. Ela concentra id, nome, e-mail, senha e endereço, e deixa descreverPerfil() para cada subclasse definir. Quem impede herança é final, usado em Cliente, Restaurante e Motoboy."
@@ -74,9 +74,9 @@ const perguntas = [
     "arquivo": "model/Avaliavel.java",
     "opcoes": [
       "Cliente e Restaurante",
-      "Pedido e Produto",
+      "Cliente e Motoboy",
       "Restaurante e Motoboy",
-      "Todas as subclasses de Usuario"
+      "Restaurante e Pedido"
     ],
     "certa": 2,
     "explicacao": "Só Restaurante e Motoboy declaram implements Avaliavel. O Cliente é quem avalia, mas não é avaliado. A interface permite que AvaliacaoService trate os dois da mesma forma."
@@ -114,10 +114,10 @@ const perguntas = [
     "codigo": "@Override\npublic List<Avaliacao> getAvaliacoes(){\n    return new ArrayList<>(avaliacoes);\n}",
     "arquivo": "model/Motoboy.java",
     "opcoes": [
-      "Para ordenar as avaliações por nota",
+      "Para ordenar as avaliações pela nota recebida",
       "Porque o Java não permite retornar um atributo privado",
       "Para apagar as avaliações antigas a cada consulta",
-      "Para que quem recebe a lista não consiga alterar a lista interna do objeto"
+      "Para que quem recebe não altere a lista interna"
     ],
     "certa": 3,
     "explicacao": "É uma cópia defensiva. Adicionar ou remover itens na cópia não afeta o Motoboy; para incluir uma avaliação é preciso usar adicionarAvaliacao()."
@@ -128,10 +128,10 @@ const perguntas = [
     "codigo": "public abstract class RepositorioArquivo<T> {\n    protected abstract String serializar(T item);\n    protected abstract T desserializar(String[] campos)\n            throws PersistenciaException;\n    ...\n}",
     "arquivo": "repository/RepositorioArquivo.java",
     "opcoes": [
-      "Como abrir e fechar o arquivo no disco",
-      "Como converter um objeto em linha de texto e uma linha de volta em objeto",
-      "Como desenhar os dados na tela",
-      "Nada: os métodos abstratos são opcionais"
+      "Como abrir, ler e fechar cada um dos arquivos no disco",
+      "Como converter um objeto em linha de texto, e vice-versa",
+      "Como exibir os registros do arquivo em uma tabela na tela",
+      "Nada, pois os métodos abstratos são de implementação opcional"
     ],
     "certa": 1,
     "explicacao": "A classe base faz o trabalho comum (carregar e salvarTodos) e as subclasses preenchem apenas o que varia. Esse padrão se chama Template Method. O <T> é um tipo genérico."
@@ -142,10 +142,10 @@ const perguntas = [
     "codigo": "public void debitar(double valor) throws SaldoInsuficienteException {\n    ...\n    if (!temSaldoPara(valor)) {\n        throw new SaldoInsuficienteException();\n    }\n    ...\n}",
     "arquivo": "model/Cliente.java",
     "opcoes": [
-      "Pode ignorar a exceção, pois o compilador não verifica",
-      "O programa é sempre encerrado quando o saldo é insuficiente",
-      "É obrigado a tratar com try/catch ou repassar com throws, senão o código não compila",
-      "O método passa a retornar false quando não há saldo"
+      "Pode ignorar a exceção, pois o compilador não a verifica",
+      "O programa é encerrado sempre que faltar saldo ao cliente",
+      "Deve usar try/catch ou throws, senão o código não compila",
+      "O método passa a retornar false quando não houver saldo"
     ],
     "certa": 2,
     "explicacao": "É uma exceção verificada (checked). Já as que herdam de RuntimeException, como AvancoStatusNegadoException, não obrigam o tratamento."
@@ -157,9 +157,9 @@ const perguntas = [
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
       "Encerra o programa quando o usuário fecha a janela",
-      "Fecha a janela imediatamente após abri-la",
-      "Apenas esconde a janela, mantendo o programa rodando",
-      "Remove o botão de fechar da janela"
+      "Fecha a janela automaticamente logo depois de abri-la",
+      "Apenas esconde a janela e mantém o programa rodando",
+      "Remove o botão de fechar da barra de título da janela"
     ],
     "certa": 0,
     "explicacao": "Sem essa configuração, o padrão do JFrame é só esconder a janela (HIDE_ON_CLOSE), e o programa poderia continuar em execução.",
@@ -183,10 +183,10 @@ const perguntas = [
     "codigo": "tfEmail = new JTextField(26);\npfSenha = new JPasswordField(26);\n\nJPanel formulario = new JPanel(new GridLayout(0, 1, 0, 5));\nformulario.setBorder(BorderFactory.createEmptyBorder(12, 20, 0, 20));\nformulario.add(new JLabel(\"E-mail\"));\nformulario.add(tfEmail);",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Em 1 linha, com quantas colunas forem necessárias",
-      "Sem nenhuma linha, deixando o painel invisível",
-      "Em 5 colunas de mesma largura",
-      "Em 1 coluna, com quantas linhas forem necessárias e 5 pixels de espaço vertical"
+      "Em 1 linha e várias colunas, com 5 px de espaço horizontal",
+      "Em 5 linhas e 1 coluna, sem nenhum espaço entre os campos",
+      "Em 5 colunas de mesma largura, sem espaço entre as linhas",
+      "Em 1 coluna e várias linhas, com 5 px de espaço vertical"
     ],
     "certa": 3,
     "explicacao": "Os parâmetros são (linhas, colunas, espaço horizontal, espaço vertical). O valor 0 em linhas significa \"quantas forem necessárias\".",
@@ -209,10 +209,10 @@ const perguntas = [
     "codigo": "private JPanel criarBotoes() {\n\n    JButton btnEntrar = new JButton(\"Entrar\");\n    btnEntrar.addActionListener(new EntrarListener(this));\n    JButton btnCriarConta = new JButton(\"Criar conta\");\n    btnCriarConta.addActionListener(new AbrirCadastroListener(this));",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Faz o login assim que a tela é criada",
-      "Registra um objeto cujo método actionPerformed() será chamado quando o botão for clicado",
-      "Adiciona um novo botão chamado EntrarListener à tela",
-      "Muda o texto do botão para \"Entrar\""
+      "Executa o login imediatamente, assim que a tela é criada",
+      "Faz actionPerformed() ser chamado quando o botão é clicado",
+      "Adiciona à tela um segundo botão chamado EntrarListener",
+      "Troca o texto do botão pelo texto definido em EntrarListener"
     ],
     "certa": 1,
     "explicacao": "EntrarListener implementa a interface ActionListener. No clique, o Swing chama actionPerformed(), que por sua vez chama tela.entrar(). É interface e polimorfismo aplicados à interface gráfica.",
@@ -234,9 +234,9 @@ const perguntas = [
     "codigo": "public void mostrarTela(JPanel tela) {\n    janela.getContentPane().removeAll();\n    janela.getContentPane().add(tela, BorderLayout.CENTER);\n    janela.revalidate();\n    janela.repaint();\n}",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Fecham a janela e abrem outra",
-      "Salvam o estado da tela anterior",
-      "Recalculam o layout com os novos componentes e redesenham a janela",
+      "Fecham a janela atual e abrem uma nova janela",
+      "Salvam o estado da tela que foi substituída",
+      "Recalculam o layout e redesenham a janela na tela",
       "Removem o painel que acabou de ser adicionado"
     ],
     "certa": 2,
@@ -318,10 +318,10 @@ const perguntas = [
     "tema": "Onde foi utilizado? · Sobrecarga",
     "pergunta": "Onde há sobrecarga: métodos com o mesmo nome e parâmetros diferentes?",
     "opcoes": [
-      "descreverPerfil() em Cliente e em Motoboy",
-      "validarPositivo(double ...) e validarPositivo(int ...) em Validador",
-      "calcularDesconto() em CupomFixo e em CupomPercentual",
-      "getNome() em Usuario e getEmail() em Usuario"
+      "descreverPerfil() em Cliente e descreverPerfil() em Motoboy",
+      "validarPositivo(double) e validarPositivo(int), em Validador",
+      "calcularDesconto() em CupomFixo e também em CupomPercentual",
+      "getNome() e getEmail(), ambos declarados na classe Usuario"
     ],
     "certa": 1,
     "explicacao": "Sobrecarga é mesmo nome com assinaturas diferentes na mesma classe. descreverPerfil() e calcularDesconto() nas subclasses são sobrescrita."
@@ -330,7 +330,7 @@ const perguntas = [
     "tema": "Onde foi utilizado? · Método default",
     "pergunta": "Onde uma interface já traz um método implementado (default)?",
     "opcoes": [
-      "Repositorio.salvar()",
+      "Avaliavel.adicionarAvaliacao()",
       "Descontavel.calcularDesconto()",
       "RestauranteConsultavel.getNome()",
       "Avaliavel.calcularMediaAvaliacoes()"
@@ -380,10 +380,10 @@ const perguntas = [
     "codigo": "Endereco endereco = new Endereco(2, 3);\n\nUsuario u = new Usuario(\"Ana\", \"ana@example.com\", \"123\", endereco);\n\nSystem.out.println(u.getNome());",
     "arquivo": "Exemplo hipotético (Usuario é declarada como abstract)",
     "opcoes": [
-      "Cria um usuário sem perfil",
-      "Cria automaticamente um Cliente",
-      "Compila, mas lança exceção ao executar",
-      "Erro de compilação, pois uma classe abstrata não pode ser instanciada"
+      "Compila e cria um usuário genérico, sem um perfil definido",
+      "Compila e o Java cria automaticamente um objeto Cliente",
+      "Compila, mas lança uma exceção quando o programa é executado",
+      "Não compila, pois classe abstrata não pode ser instanciada"
     ],
     "certa": 3,
     "explicacao": "Só é possível instanciar as subclasses concretas: Cliente, Restaurante ou Motoboy.",
@@ -397,10 +397,10 @@ const perguntas = [
     "codigo": "public abstract class Cupom implements Descontavel {\n    public abstract String getTipo();\n    public final BigDecimal aplicar(...) { ... }\n}",
     "arquivo": "model/Cupom.java",
     "opcoes": [
-      "Sim: uma classe abstrata pode misturar métodos prontos e métodos abstratos",
-      "Não: em classe abstrata todos os métodos são abstratos",
-      "Sim, mas só se o método for estático",
-      "Não: o código do projeto não compila"
+      "Sim, ela pode ter métodos prontos e também métodos abstratos",
+      "Não, em uma classe abstrata todos os métodos devem ser abstratos",
+      "Sim, mas somente se o método com corpo for declarado static",
+      "Não, e por causa disso o código do projeto não compilaria"
     ],
     "certa": 0,
     "explicacao": "aplicar() valida restaurante e validade para todos os cupons e delega o cálculo para calcularDesconto(), que cada subclasse define."
@@ -411,10 +411,10 @@ const perguntas = [
     "codigo": "import java.util.List;\n\nimport com.rufood.exception.PersistenciaException;\n\npublic abstract class RepositorioArquivoPorId<T> extends RepositorioArquivo<T> implements Repositorio<T> {\n\n    protected RepositorioArquivoPorId(Path arquivo) {\n        super(arquivo);",
     "arquivo": "repository/RepositorioArquivoPorId.java",
     "opcoes": [
-      "Porque métodos abstratos são opcionais",
-      "Porque serializar() é privado",
-      "Porque ela também é abstrata e deixa a implementação para as próprias subclasses",
-      "Porque ela é uma interface"
+      "Porque métodos abstratos herdados são sempre opcionais em Java",
+      "Porque serializar() é privado e por isso não chega a ser herdado",
+      "Porque ela também é abstrata e deixa isso para as subclasses",
+      "Porque ela implementa uma interface, o que dispensa o método"
     ],
     "certa": 2,
     "explicacao": "Só a primeira classe concreta da cadeia, como UsuarioRepositorio, é obrigada a implementar todos os métodos abstratos.",
@@ -438,10 +438,10 @@ const perguntas = [
     "codigo": "import com.rufood.exception.RestauranteFechadoException;\nimport com.rufood.exception.ValidacaoException;\nimport com.rufood.util.Validador;\n\npublic final class Restaurante extends Usuario implements Avaliavel, RestauranteConsultavel {\n    private String cnpj;\n    private String tipoComida;\n    private int horaAbertura;",
     "arquivo": "model/Restaurante.java",
     "opcoes": [
-      "Uma classe pode herdar de três classes",
-      "Uma classe herda de uma só classe, mas pode implementar várias interfaces",
-      "Restaurante é uma interface",
-      "Avaliavel herda de Usuario"
+      "Há herança múltipla, pois são três classes herdadas",
+      "Há herança de uma só classe e de várias interfaces",
+      "Restaurante é uma interface que estende outras três",
+      "Avaliavel e RestauranteConsultavel herdam de Usuario"
     ],
     "certa": 1,
     "explicacao": "Restaurante estende apenas Usuario e implementa duas interfaces: Avaliavel e RestauranteConsultavel.",
@@ -465,10 +465,10 @@ const perguntas = [
     "codigo": "public interface RestauranteConsultavel {\n    int getId();\n    String getNome();\n    String getTipoComida();\n    boolean isAberto();\n    int getLimitePedidos();\n}",
     "arquivo": "model/RestauranteConsultavel.java",
     "opcoes": [
-      "Salvar o restaurante no arquivo",
-      "Criar a tela de busca",
-      "Permitir que clientes editem o cardápio",
-      "Expor apenas métodos de leitura, sem dar acesso ao que altera o restaurante"
+      "Salvar os dados do restaurante no arquivo de usuários",
+      "Montar os componentes visuais da tela de busca",
+      "Permitir que os clientes editem os dados do restaurante",
+      "Expor somente os métodos de consulta do restaurante"
     ],
     "certa": 3,
     "explicacao": "Quem usa o tipo RestauranteConsultavel só enxerga id, nome, tipo de comida, se está aberto e o limite."
@@ -479,10 +479,10 @@ const perguntas = [
     "codigo": "import com.rufood.model.Usuario;\nimport com.rufood.repository.Repositorio;\n\npublic class PedidosRestauranteService {\n    private final Repositorio<Pedido> repositorio;\n    private final Repositorio<Usuario> usuarios;\n\n    public PedidosRestauranteService() {",
     "arquivo": "service/PedidosRestauranteService.java",
     "opcoes": [
-      "Dá para trocar a forma de armazenar os pedidos sem mudar o serviço",
-      "Os pedidos são salvos mais rápido",
-      "O serviço passa a não precisar de repositório nunca",
-      "Os atributos de Pedido ficam públicos"
+      "Trocar a forma de armazenar sem mudar o serviço",
+      "Fazer os pedidos serem gravados mais rapidamente",
+      "Dispensar de vez o uso de repositórios no serviço",
+      "Tornar públicos todos os atributos da classe Pedido"
     ],
     "certa": 0,
     "explicacao": "O serviço conhece só o contrato. Uma implementação em banco de dados ou em memória poderia ser usada no lugar.",
@@ -504,10 +504,10 @@ const perguntas = [
     "tema": "POO · Interface",
     "pergunta": "Qual é uma diferença entre Usuario (classe abstrata) e Avaliavel (interface)?",
     "opcoes": [
-      "Avaliavel pode ser instanciada com new; Usuario não",
-      "Usuario não pode ter métodos; Avaliavel pode",
-      "Usuario tem atributos de instância, como nome e email; Avaliavel não pode ter",
-      "Não há diferença nenhuma"
+      "Só Avaliavel pode ser instanciada diretamente com new",
+      "Só Avaliavel pode declarar métodos; Usuario não pode",
+      "Só Usuario pode ter atributos de instância, como nome",
+      "Só Usuario pode ser usada como tipo de uma variável"
     ],
     "certa": 2,
     "explicacao": "Interfaces definem comportamento e não guardam estado de instância. Nenhuma das duas pode ser instanciada diretamente."
@@ -518,10 +518,10 @@ const perguntas = [
     "codigo": "JPanel container = new JPanel(new BorderLayout());\nJPanel barraSuperior = new JPanel(new BorderLayout(8, 4));\nbarraSuperior.setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));\nbarraSuperior.add(new JLabel(usuario.descreverPerfil()), BorderLayout.WEST);\n\nJButton btnGerenciarConta = new JButton(\"Gerenciar Conta\");\nbtnGerenciarConta.addActionListener(e -> abrirGerenciamentoConta(usuario));",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Sempre a descrição de Cliente",
-      "A descrição conforme o tipo real: Cliente, Restaurante ou Motoboy",
-      "Sempre o texto \"Usuario\"",
-      "Nada, pois o método é abstrato"
+      "Sempre a descrição definida na classe Cliente",
+      "A descrição correspondente ao tipo real do objeto",
+      "Sempre o nome da classe da variável: \"Usuario\"",
+      "Um texto vazio, pois o método é abstrato em Usuario"
     ],
     "certa": 1,
     "explicacao": "Cada subclasse sobrescreve descreverPerfil(), e a versão executada é a do objeto real.",
@@ -544,10 +544,10 @@ const perguntas = [
     "codigo": "public Avaliacao avaliar(\n        Usuario solicitante,\n        Pedido pedido,\n        Avaliavel avaliado,\n        int nota,\n        String comentario)\n        throws ValidacaoException, SaldoInsuficienteException, PersistenciaException {",
     "arquivo": "service/AvaliacaoService.java",
     "opcoes": [
-      "Somente Restaurante",
-      "Qualquer Usuario, inclusive Cliente",
-      "Somente objetos criados com new Avaliavel()",
-      "Qualquer objeto cuja classe implemente Avaliavel, como Restaurante ou Motoboy"
+      "Somente objetos criados a partir da classe Restaurante",
+      "Qualquer subclasse de Usuario, inclusive Cliente",
+      "Somente objetos criados com o comando new Avaliavel()",
+      "Objetos de qualquer classe que implemente Avaliavel"
     ],
     "certa": 3,
     "explicacao": "Um único método avalia restaurantes e motoboys porque depende do contrato, não da classe concreta.",
@@ -570,10 +570,10 @@ const perguntas = [
     "codigo": "@Override\npublic String descreverPerfil() {\n    return \"Cliente: \" + getNome();\n}",
     "arquivo": "model/Cliente.java",
     "opcoes": [
-      "Que ele sobrescreve um método herdado, e o compilador confere isso",
-      "Que o método não pode ser chamado",
-      "Que o método é estático",
-      "Que é um método novo, sem relação com a classe mãe"
+      "Que ele sobrescreve um método herdado da classe mãe",
+      "Que ele só pode ser chamado pela própria classe",
+      "Que ele é estático e pertence à classe, não ao objeto",
+      "Que ele é um método novo, sem relação com a classe mãe"
     ],
     "certa": 0,
     "explicacao": "Se o nome ou os parâmetros não baterem com um método da classe mãe ou da interface, o compilador acusa erro."
@@ -584,10 +584,10 @@ const perguntas = [
     "codigo": "if (usuario instanceof Restaurante restaurante) {\n    conteudo = new PainelRestaurante(restaurante, ...);\n}",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Transforma qualquer usuário em Restaurante",
-      "Cria um novo Restaurante",
-      "Verifica se o objeto é um Restaurante e já cria a variável restaurante com esse tipo",
-      "Compara os nomes de dois restaurantes"
+      "Transforma qualquer tipo de usuário em um Restaurante",
+      "Cria um novo objeto Restaurante a partir dos dados do usuário",
+      "Testa se é um Restaurante e já cria a variável desse tipo",
+      "Compara o usuário com outro restaurante já cadastrado"
     ],
     "certa": 2,
     "explicacao": "É o pattern matching do instanceof: testa o tipo e faz a conversão em um único passo.",
@@ -601,10 +601,10 @@ const perguntas = [
     "codigo": "import com.rufood.util.Validador;\n\npublic final class Cliente extends Usuario {\n    private String cpf;\n    private double saldo;\n\n    @Override\n    public String descreverPerfil() {",
     "arquivo": "model/Cliente.java",
     "opcoes": [
-      "Para o saldo ocupar menos memória",
-      "Para que toda alteração passe pelas validações, como impedir valor negativo",
-      "Para o saldo não ser salvo no arquivo",
-      "Porque o tipo double não pode ser público"
+      "Para que o saldo ocupe menos espaço na memória",
+      "Para que toda alteração passe antes pelas validações",
+      "Para que o saldo não seja gravado no arquivo CSV",
+      "Porque atributos do tipo double não podem ser públicos"
     ],
     "certa": 1,
     "explicacao": "Não existe setSaldo(): o objeto protege o próprio estado.",
@@ -628,10 +628,10 @@ const perguntas = [
     "codigo": "public List<Item> getItens() {\n    return Collections.unmodifiableList(itens);\n}",
     "arquivo": "model/Pedido.java",
     "opcoes": [
-      "O item é adicionado sem nenhuma validação",
-      "O pedido é apagado",
-      "O item é adicionado a uma cópia que é salva no arquivo",
-      "Lança exceção, pois a lista devolvida não pode ser modificada"
+      "O item entra no pedido sem passar por nenhuma validação",
+      "O pedido é esvaziado e fica apenas com o novo item",
+      "O item vai para uma cópia, que é gravada no arquivo",
+      "Lança exceção, pois a lista não pode ser modificada"
     ],
     "certa": 3,
     "explicacao": "Para adicionar é preciso usar addItem(), que confere o status do pedido e a disponibilidade do produto."
@@ -642,10 +642,10 @@ const perguntas = [
     "codigo": "validarFreteMinimo(freteMinimo);\nvalidarVolumeMaximo(volumeMaximo);\nthis.disponivel = disponivel;\nthis.freteMinimo = freteMinimo;\nthis.volumeMaximo = volumeMaximo;",
     "arquivo": "model/Motoboy.java — atualizarPreferencias()",
     "opcoes": [
-      "Para o objeto não ficar atualizado pela metade se um valor for inválido",
-      "Porque o Java exige essa ordem",
-      "Para o método rodar mais rápido",
-      "Para os valores serem convertidos em texto"
+      "Para o objeto não ficar atualizado pela metade",
+      "Porque o Java exige validar antes de usar o this",
+      "Para o método executar em menos tempo na memória",
+      "Para converter os dois valores antes de salvá-los"
     ],
     "certa": 0,
     "explicacao": "Se a segunda validação falhar, nada foi modificado e o motoboy continua em um estado consistente."
@@ -656,10 +656,10 @@ const perguntas = [
     "codigo": "void vincularRestaurante(Restaurante restaurante) {\n    this.restaurante = restaurante;\n}",
     "arquivo": "model/Produto.java",
     "opcoes": [
-      "Qualquer classe do projeto",
+      "Qualquer classe, de qualquer pacote",
       "Apenas a própria classe Produto",
       "Apenas classes do mesmo pacote (model)",
-      "Nenhuma classe"
+      "Apenas as subclasses da classe Produto"
     ],
     "certa": 2,
     "explicacao": "É a visibilidade de pacote. Assim, o Restaurante consegue vincular o produto, mas as telas não."
@@ -670,9 +670,9 @@ const perguntas = [
     "codigo": "public CupomFixo(...) throws CupomInvalidoException {\n    super(codigo, restauranteId, validade);\n    ...\n}",
     "arquivo": "model/CupomFixo.java",
     "opcoes": [
-      "Cria um segundo cupom",
-      "Chama o próprio construtor novamente",
-      "Torna o cupom abstrato",
+      "Cria um segundo objeto cupom dentro do primeiro",
+      "Chama novamente o construtor de CupomFixo",
+      "Declara que CupomFixo passa a ser abstrata",
       "Chama o construtor da classe mãe, Cupom"
     ],
     "certa": 3,
@@ -740,10 +740,10 @@ const perguntas = [
     "codigo": "import com.rufood.exception.ValidacaoException;\nimport com.rufood.util.Validador;\n\npublic final class Motoboy extends Usuario implements Avaliavel {\n    private String cpf;\n    private boolean disponivel;\n    private double freteMinimo;",
     "arquivo": "model/Motoboy.java",
     "opcoes": [
-      "Porque vêm da interface Avaliavel",
+      "Porque eles vêm da interface Avaliavel",
       "Porque o Java cria esses atributos em toda classe",
-      "Porque eles são herdados de Usuario",
-      "Porque são variáveis globais"
+      "Porque eles são herdados da classe Usuario",
+      "Porque eles são variáveis globais do projeto"
     ],
     "certa": 2,
     "explicacao": "A herança reúne em Usuario o que é comum. Como os atributos são private, Motoboy os acessa por getNome() e getEmail().",
@@ -764,10 +764,10 @@ const perguntas = [
     "tema": "Exceções",
     "pergunta": "Qual a vantagem de várias exceções do projeto herdarem de RufoodException?",
     "opcoes": [
-      "Elas deixam de precisar de mensagem",
-      "Um único catch (RufoodException e) trata todas elas",
-      "Elas nunca encerram o método",
-      "Elas passam a ser não verificadas"
+      "Elas deixam de precisar ter uma mensagem",
+      "Um único catch consegue tratar todas elas juntas",
+      "Elas nunca interrompem a execução do método",
+      "Elas passam todas a ser não verificadas"
     ],
     "certa": 1,
     "explicacao": "ValidacaoException, SaldoInsuficienteException, CupomInvalidoException e outras podem ser capturadas pelo tipo da classe mãe."
@@ -790,10 +790,10 @@ const perguntas = [
     "codigo": "public Usuario entrar(String email, String senha) throws ValidacaoException {\n    ...\n    throw new ValidacaoException(\"E-mail ou senha incorretos.\");\n}",
     "arquivo": "service/AutenticacaoService.java",
     "opcoes": [
-      "throws declara que o método pode lançar; throw lança a exceção de fato",
-      "São sinônimos",
-      "throw declara e throws lança",
-      "throws captura a exceção"
+      "throws declara que pode lançar; throw lança de fato",
+      "São sinônimos, e um pode ser trocado pelo outro",
+      "throw declara na assinatura; throws lança de fato",
+      "throws captura a exceção; throw a descarta em seguida"
     ],
     "certa": 0,
     "explicacao": "throws faz parte da assinatura do método; throw é uma instrução executada dentro dele.",
@@ -808,10 +808,10 @@ const perguntas = [
     "codigo": "try {\n    return new Avaliacao(...);\n} catch (ValidacaoException e) {\n    throw new PersistenciaException(\n            \"avaliação inválida: \" + e.getMessage(), e);\n}",
     "arquivo": "repository/AvaliacaoRepositorio.java",
     "opcoes": [
-      "Ignora o erro",
-      "Encerra o programa",
-      "Converte em PersistenciaException, guardando a original como causa",
-      "Tenta criar a avaliação de novo"
+      "Ignora o erro e devolve uma avaliação vazia ao sistema",
+      "Encerra o programa e mostra a causa do erro no terminal",
+      "Converte em PersistenciaException, mantendo a causa",
+      "Tenta criar a avaliação novamente com os mesmos dados"
     ],
     "certa": 2,
     "explicacao": "Isso é encadeamento de exceções: quem chama recebe um erro de persistência, sem perder o motivo original (e)."
@@ -822,10 +822,10 @@ const perguntas = [
     "codigo": "try {\n    Usuario usuario = autenticacao.entrar(email, senha);\n    janela.abrirAreaDoUsuario(usuario);\n} catch (RufoodException e) {\n    JOptionPane.showMessageDialog(this, e.getMessage());\n}",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "O programa fecha",
-      "A exceção é capturada e a mensagem aparece em uma caixa de diálogo",
-      "O usuário entra mesmo assim",
-      "A tela de cadastro é aberta"
+      "O programa é fechado e o erro aparece no terminal",
+      "A mensagem do erro aparece em uma caixa de diálogo",
+      "O usuário entra no sistema, mas sem um perfil definido",
+      "A tela de cadastro é aberta para criar uma nova conta"
     ],
     "certa": 1,
     "explicacao": "A execução pula do entrar() direto para o catch, então abrirAreaDoUsuario() não é chamado."
@@ -836,10 +836,10 @@ const perguntas = [
     "codigo": "} catch (ItemInvalidoException | RufoodException | RuntimeException e) {\n    mensagem.setText(e.getMessage());\n}",
     "arquivo": "ui/PainelNovoPedidoCliente.java",
     "opcoes": [
-      "As três exceções precisam acontecer juntas",
-      "Apenas a primeira é capturada",
-      "É uma operação matemática entre exceções",
-      "O mesmo bloco trata qualquer um desses tipos de exceção"
+      "O bloco só roda se os três erros ocorrerem juntos",
+      "Apenas o primeiro tipo da lista é capturado",
+      "Os três tipos são combinados em uma nova exceção",
+      "O mesmo bloco trata qualquer um desses tipos"
     ],
     "certa": 3,
     "explicacao": "É o multi-catch, que evita repetir o mesmo tratamento em três blocos."
@@ -851,9 +851,9 @@ const perguntas = [
     "arquivo": "exception/QuantidadeNegativaException.java",
     "opcoes": [
       "Captura também a QuantidadeNegativaException",
-      "Captura só a classe mãe exata",
-      "Não compila",
-      "Captura qualquer exceção do Java"
+      "Captura somente a classe mãe, e nunca a filha",
+      "Não compila, pois a exceção filha fica sem catch",
+      "Captura qualquer tipo de exceção existente no Java"
     ],
     "certa": 0,
     "explicacao": "Um catch de uma classe captura também todas as suas subclasses.",
@@ -875,10 +875,10 @@ const perguntas = [
     "codigo": "public class Main {\n    public static void main(String[] args) {\n        boolean restauranteDemo = args.length == 1 && \"--restaurante-demo\".equals(args[0]);\n        SwingUtilities.invokeLater(() -> abrirJanela(restauranteDemo));\n    }\n\n    private static void abrirJanela(boolean restauranteDemo) {",
     "arquivo": "Main.java",
     "opcoes": [
-      "Abre a janela depois de um minuto",
-      "Cria uma nova janela a cada clique",
-      "Agenda a abertura da janela na thread de eventos do Swing",
-      "Fecha a janela atual"
+      "Abre a janela somente depois de alguns segundos",
+      "Cria uma nova janela a cada clique do usuário",
+      "Agenda a abertura da janela na thread do Swing",
+      "Fecha a janela atual antes de abrir a próxima"
     ],
     "certa": 2,
     "explicacao": "Componentes Swing devem ser criados e alterados na Event Dispatch Thread, e invokeLater coloca a tarefa nessa fila.",
@@ -901,10 +901,10 @@ const perguntas = [
     "codigo": "        String senha = new String(pfSenha.getPassword());\n        Usuario usuario = autenticacao.entrar(email, senha);\n        janela.abrirAreaDoUsuario(usuario);\n    } catch (RufoodException e) {\n        JOptionPane.showMessageDialog(this, e.getMessage());\n    }\n}",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Imprime a mensagem no terminal",
-      "Mostra uma caixa de diálogo com a mensagem do erro",
-      "Cria um campo de texto na tela",
-      "Salva a mensagem em um arquivo"
+      "Imprime a mensagem do erro no terminal",
+      "Mostra a mensagem do erro em uma caixa de diálogo",
+      "Cria um campo de texto com o erro na tela",
+      "Grava a mensagem do erro em um arquivo"
     ],
     "certa": 1,
     "explicacao": "JOptionPane.showMessageDialog abre uma janela de aviso; o primeiro parâmetro é o componente pai.",
@@ -927,10 +927,10 @@ const perguntas = [
     "codigo": "private PainelRestaurante(Restaurante restaurante, CardapioService cardapio, CupomService cupons,\n        PedidosRestauranteService pedidosService, Repositorio<Usuario> usuarioRepositorio) {\n    super(new BorderLayout());\n    JTabbedPane abas = new JTabbedPane();\n    abas.addTab(\"Cardápio\", new PainelCardapioRestaurante(restaurante, cardapio));\n    abas.addTab(\"Funcionamento\", new PainelFuncionamentoRestaurante(restaurante, usuarioRepositorio));\n    abas.addTab(\"Cupons\", new PainelCuponsRestaurante(restaurante, cupons));\n    PainelPedidosRestaurante pedidos = new PainelPedidosRestaurante(restaurante, pedidosService);",
     "arquivo": "ui/PainelRestaurante.java",
     "opcoes": [
-      "Cria um botão chamado \"Cardápio\"",
-      "Abre uma nova janela de cardápio",
-      "Adiciona um produto ao cardápio",
-      "Adiciona uma aba chamada \"Cardápio\" com o painel do cardápio"
+      "Cria um botão \"Cardápio\" que abre o painel",
+      "Abre uma nova janela com o painel do cardápio",
+      "Adiciona um novo produto ao cardápio da loja",
+      "Adiciona a aba \"Cardápio\" com o painel dele"
     ],
     "certa": 3,
     "explicacao": "abas é um JTabbedPane; addTab recebe o título da aba e o componente que ela mostra.",
@@ -955,9 +955,9 @@ const perguntas = [
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
       "Centraliza a janela na tela",
-      "Esconde a janela",
-      "Move a janela para o canto superior esquerdo",
-      "Maximiza a janela"
+      "Esconde a janela da tela",
+      "Move a janela para o canto da tela",
+      "Maximiza a janela na tela"
     ],
     "certa": 0,
     "explicacao": "Passar null como referência faz a janela ser posicionada no centro da tela.",
@@ -981,10 +981,10 @@ const perguntas = [
     "codigo": "private JPanel criarBarraBusca() {\n    JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));\n    JButton botaoBuscar = new JButton(\"Buscar\");\n    botaoBuscar.addActionListener(evento -> executarBusca());\n    campoBusca.addActionListener(evento -> executarBusca());\n\n    barra.add(new JLabel(\"Buscar por:\"));",
     "arquivo": "ui/PainelBuscaRestaurantes.java",
     "opcoes": [
-      "Executa executarBusca() imediatamente, uma única vez",
-      "Define o que será executado quando o botão for clicado",
-      "Compara evento com executarBusca()",
-      "Cria um método chamado evento na classe"
+      "Executa a busca imediatamente, uma única vez",
+      "Define o que será executado ao clicar no botão",
+      "Compara o evento com o resultado de executarBusca()",
+      "Cria na classe um método novo chamado evento"
     ],
     "certa": 1,
     "explicacao": "Em Java ela se chama expressão lambda. evento é o parâmetro, e o que vem depois de -> só roda quando o clique acontece.",
@@ -1007,10 +1007,10 @@ const perguntas = [
     "codigo": "gbc.gridx = 1;\npainel.add(txtVolumeMaximo, gbc);\n\nJButton btnSalvar = new JButton(\"Salvar Preferências\");\nbtnSalvar.addActionListener(e -> salvarPreferencias());\ngbc.gridx = 0;\ngbc.gridy = 3;\ngbc.gridwidth = 2;",
     "arquivo": "ui/PainelMotoboy.java",
     "opcoes": [
-      "Uma classe que implementa ActionListener e define actionPerformed()",
+      "Uma classe que implementa ActionListener",
       "Uma classe abstrata que herda de JButton",
-      "Um bloco try/catch",
-      "Um laço for sobre os botões"
+      "Um bloco try/catch em volta do clique do botão",
+      "Um laço for que percorre todos os botões"
     ],
     "certa": 0,
     "explicacao": "ActionListener tem um único método, então a lambda fornece direto o corpo dele. O projeto usa as duas formas: EntrarListener é a versão em classe.",
@@ -1034,8 +1034,8 @@ const perguntas = [
     "codigo": "@FunctionalInterface\npublic interface FonteCupons {\n    Collection<? extends Cupom> listar();\n}",
     "arquivo": "service/MontarPedidoService.java",
     "opcoes": [
-      "Não ter nenhum método",
-      "Ser uma classe abstrata",
+      "Não ter nenhum método declarado",
+      "Ser declarada como classe abstrata",
       "Ter pelo menos dois métodos abstratos",
       "Ter exatamente um método abstrato"
     ],
@@ -1048,10 +1048,10 @@ const perguntas = [
     "codigo": "Runnable aoAtualizarPedidos = () -> {\n    painelPedidos.atualizar();\n    painelAvaliacao.atualizar();\n    painelSaldo.atualizarSaldoExibido();\n};",
     "arquivo": "ui/PainelCliente.java",
     "opcoes": [
-      "A lambda não faz nada",
-      "A lambda não pode ser executada",
-      "A lambda não recebe nenhum parâmetro",
-      "A lambda sempre retorna null"
+      "Que a lambda não executa nenhum código",
+      "Que a lambda nunca poderá ser chamada",
+      "Que a lambda não recebe parâmetros",
+      "Que a lambda sempre retorna null"
     ],
     "certa": 2,
     "explicacao": "Runnable tem o método run(), sem parâmetros e sem retorno. O código entre chaves roda quando alguém chama aoAtualizarPedidos.run()."
@@ -1062,10 +1062,10 @@ const perguntas = [
     "codigo": "@Override\npublic int hashCode() {\n    return Integer.hashCode(id);\n}",
     "arquivo": "model/Produto.java",
     "opcoes": [
-      "Para o produto ser salvo em arquivo",
-      "Porque objetos iguais pelo equals() precisam ter o mesmo hashCode()",
-      "Para ordenar os produtos por preço",
-      "Porque o Java não compila sem hashCode() em toda classe"
+      "Para que o produto possa ser gravado em um arquivo",
+      "Porque objetos iguais precisam ter o mesmo hash",
+      "Para que os produtos fiquem ordenados pelo preço",
+      "Porque o Java exige hashCode() em todas as classes"
     ],
     "certa": 1,
     "explicacao": "HashMap e HashSet usam o hashCode para localizar o objeto e o equals para confirmar. Se os dois não combinarem, a busca falha."
@@ -1077,9 +1077,9 @@ const perguntas = [
     "arquivo": "model/Cupom.java",
     "opcoes": [
       "Quando têm o mesmo código e o mesmo restaurante",
-      "Quando têm a mesma validade",
+      "Quando têm a mesma data de validade",
       "Quando dão o mesmo valor de desconto",
-      "Somente quando são o mesmo objeto na memória"
+      "Só quando são o mesmo objeto na memória"
     ],
     "certa": 0,
     "explicacao": "O hash é calculado apenas com codigo e restauranteId, os mesmos campos comparados no equals()."
@@ -1088,10 +1088,10 @@ const perguntas = [
     "tema": "hashCode e equals",
     "pergunta": "Dois objetos diferentes podem ter o mesmo hashCode?",
     "opcoes": [
-      "Não, o hashCode é sempre único",
-      "Sim, e então o Java considera os dois iguais",
-      "Não, o programa lança uma exceção",
-      "Sim, isso é uma colisão; o equals() é usado para diferenciá-los"
+      "Não, o hashCode é único para cada objeto criado",
+      "Sim, mas aí o Java passa a considerá-los iguais",
+      "Não, pois o Java lança uma exceção se isso ocorrer",
+      "Sim, é uma colisão, e o equals() os diferencia"
     ],
     "certa": 3,
     "explicacao": "A regra vale em um sentido: objetos iguais têm o mesmo hash, mas o mesmo hash não garante que sejam iguais."
@@ -1100,10 +1100,10 @@ const perguntas = [
     "tema": "RuntimeException x Exception",
     "pergunta": "Qual é a principal diferença entre herdar de Exception e de RuntimeException?",
     "opcoes": [
-      "RuntimeException não pode ser capturada com catch",
-      "Exception só acontece durante a compilação",
-      "Com Exception o compilador obriga a tratar ou declarar; com RuntimeException não",
-      "RuntimeException não tem mensagem"
+      "Só uma Exception pode ser capturada com um catch",
+      "Só uma Exception acontece durante a compilação",
+      "Só com Exception o compilador obriga a tratar",
+      "Só uma RuntimeException encerra sempre o programa"
     ],
     "certa": 2,
     "explicacao": "Ambas acontecem em tempo de execução. A diferença é a verificação feita pelo compilador."
@@ -1112,10 +1112,10 @@ const perguntas = [
     "tema": "RuntimeException x Exception",
     "pergunta": "Por que faz sentido SaldoInsuficienteException ser verificada (checked)?",
     "opcoes": [
-      "Porque indica um defeito do programa que não tem como tratar",
-      "Porque é uma situação esperada no uso normal, e o código deve avisar o usuário",
-      "Porque ela encerra o sistema",
-      "Porque exceções verificadas são mais rápidas"
+      "Porque indica um defeito no código, impossível de tratar",
+      "Porque é uma situação esperada, que deve ser tratada",
+      "Porque é um erro grave, que deve encerrar o sistema",
+      "Porque exceções verificadas executam mais rapidamente"
     ],
     "certa": 1,
     "explicacao": "Saldo baixo vai acontecer no dia a dia. Já avançar um pedido fora de ordem indica uso incorreto, e por isso é uma RuntimeException."
@@ -1126,10 +1126,10 @@ const perguntas = [
     "codigo": "public void recusarPedido() {\n    if (this.status != StatusPedido.AGUARDANDO_ACEITE) {\n        throw new RecusaDoPedidoNegadaException();\n    }\n    this.status = StatusPedido.CANCELADO;\n}",
     "arquivo": "model/SituacaoPedido.java",
     "opcoes": [
-      "Porque RecusaDoPedidoNegadaException herda de RuntimeException",
-      "Porque o método retorna void",
-      "Porque há um if antes do throw",
-      "Porque toda exceção própria dispensa throws"
+      "Porque essa exceção herda de RuntimeException",
+      "Porque métodos que retornam void não usam throws",
+      "Porque o throw está protegido por um bloco if",
+      "Porque exceções criadas no projeto dispensam throws"
     ],
     "certa": 0,
     "explicacao": "Exceções não verificadas não precisam aparecer na assinatura do método."
@@ -1138,10 +1138,10 @@ const perguntas = [
     "tema": "Listas e Coleções",
     "pergunta": "Qual é a relação entre List e Collection?",
     "opcoes": [
-      "Collection é um tipo de List",
-      "São nomes diferentes da mesma classe",
-      "Não têm nenhuma relação",
-      "List é um tipo de Collection que mantém ordem e permite acesso por índice"
+      "Collection é um tipo de List, com ordem e índice",
+      "São dois nomes diferentes para a mesma interface",
+      "São independentes, sem relação de herança entre si",
+      "List é um tipo de Collection, com ordem e índice"
     ],
     "certa": 3,
     "explicacao": "List estende Collection. Set também, mas não aceita elementos repetidos."
@@ -1152,10 +1152,10 @@ const perguntas = [
     "codigo": "    }\n}\n\n\npublic static void vincular(Collection<Avaliacao> avaliacoes, Collection<? extends Usuario> usuarios) {\n    Map<Integer, Usuario> porId = new HashMap<>();\n    for (Usuario usuario : usuarios) {\n        porId.put(usuario.getId(), usuario);",
     "arquivo": "repository/AvaliacaoRepositorio.java",
     "opcoes": [
-      "Porque ArrayList não pode ser percorrida com for",
-      "Para impedir que a coleção tenha elementos",
-      "Para aceitar qualquer coleção, como uma lista ou um conjunto",
-      "Porque Collection é mais rápida"
+      "Porque um ArrayList não pode ser percorrido com for",
+      "Para impedir que o método altere os itens da coleção",
+      "Para aceitar qualquer coleção, como lista ou conjunto",
+      "Porque Collection é bem mais rápida que um ArrayList"
     ],
     "certa": 2,
     "explicacao": "Quanto mais geral o tipo do parâmetro, mais flexível é o método.",
@@ -1179,10 +1179,10 @@ const perguntas = [
     "codigo": "Set<Integer> ids = new HashSet<>();\nfor (Usuario usuario : usuarios) {\n    if (!ids.add(usuario.getId())) {\n        throw new PersistenciaException(...);\n    }\n}",
     "arquivo": "repository/UsuarioRepositorio.java",
     "opcoes": [
-      "Porque ordena os ids automaticamente",
-      "Porque não aceita duplicados, e add() devolve false se o valor já existe",
-      "Porque permite acessar o id pelo índice",
-      "Porque salva os ids no arquivo"
+      "Porque ele ordena os ids automaticamente",
+      "Porque ele não aceita valores duplicados",
+      "Porque ele permite buscar um id pelo índice",
+      "Porque ele grava os ids direto no arquivo"
     ],
     "certa": 1,
     "explicacao": "O if aproveita o retorno de add() para detectar o repetido enquanto insere."
@@ -1193,10 +1193,10 @@ const perguntas = [
     "codigo": "Map<Integer, Usuario> porId = new HashMap<>();\nfor (Usuario usuario : usuarios) {\n    porId.put(usuario.getId(), usuario);\n}",
     "arquivo": "repository/AvaliacaoRepositorio.java",
     "opcoes": [
-      "Para encontrar um usuário rapidamente a partir do id (chave → valor)",
-      "Para desenhar um mapa com os endereços",
-      "Para guardar usuários repetidos",
-      "Para ordenar os usuários pelo nome"
+      "Para encontrar rapidamente um usuário pelo seu id",
+      "Para montar um mapa com os endereços deles",
+      "Para permitir guardar ids repetidos na lista",
+      "Para ordenar os usuários em ordem alfabética"
     ],
     "certa": 0,
     "explicacao": "A chave é o id e o valor é o usuário, evitando percorrer a lista inteira a cada busca."
@@ -1217,10 +1217,10 @@ const perguntas = [
     "tema": "Arquitetura do projeto",
     "pergunta": "Qual é a responsabilidade do pacote repository?",
     "opcoes": [
-      "Desenhar as telas",
-      "Tratar os cliques dos botões",
+      "Desenhar as telas e os componentes Swing",
+      "Tratar os cliques dos botões das telas",
       "Ler e gravar os dados nos arquivos CSV",
-      "Definir as exceções do sistema"
+      "Definir as exceções usadas pelo sistema"
     ],
     "certa": 2,
     "explicacao": "Cada repositório converte objetos em linhas de texto e vice-versa."
@@ -1242,9 +1242,9 @@ const perguntas = [
     "pergunta": "Onde os dados do sistema ficam armazenados?",
     "opcoes": [
       "Em arquivos CSV na pasta data/",
-      "Em um banco de dados MySQL",
-      "Apenas na memória",
-      "Em um servidor na internet"
+      "Em um banco de dados MySQL local",
+      "Apenas na memória do programa",
+      "Em um servidor remoto na internet"
     ],
     "certa": 0,
     "explicacao": "São arquivos como usuarios.csv, cardapio.csv e pedidos.csv."
@@ -1253,10 +1253,10 @@ const perguntas = [
     "tema": "Arquitetura do projeto",
     "pergunta": "Qual a vantagem de separar telas (ui) das regras (model e service)?",
     "opcoes": [
-      "O programa deixa de precisar de exceções",
-      "Todas as classes podem ser estáticas",
-      "Não é mais necessário compilar o projeto",
-      "Dá para mudar a interface sem reescrever as regras de negócio"
+      "Dispensar o uso de exceções no programa todo",
+      "Permitir que todas as classes sejam estáticas",
+      "Executar o projeto sem precisar compilar antes",
+      "Mudar a interface sem reescrever as regras"
     ],
     "certa": 3,
     "explicacao": "Cada pacote tem uma responsabilidade, o que facilita manter e dividir o trabalho no grupo."
@@ -1267,10 +1267,10 @@ const perguntas = [
     "codigo": "    this.cadastroService = cadastroService;\n}\n\npublic void desenha() {\n    janela = new JFrame(\"RUFood\");\n    Rectangle tela = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();\n    janela.setSize(Math.min(LARGURA, tela.width), Math.min(ALTURA, tela.height));\n    janela.setMinimumSize(new Dimension(LARGURA_MINIMA, ALTURA_MINIMA));",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Cria um botão escrito RUFood",
-      "Cria um painel invisível",
+      "Cria um botão com o texto \"RUFood\"",
+      "Cria um painel interno chamado \"RUFood\"",
       "Cria a janela com o título \"RUFood\"",
-      "Abre o arquivo RUFood"
+      "Abre um arquivo com o nome \"RUFood\""
     ],
     "certa": 2,
     "explicacao": "JFrame é a janela principal, e o texto do construtor aparece na barra de título.",
@@ -1294,10 +1294,10 @@ const perguntas = [
     "codigo": "    janela.setMinimumSize(new Dimension(LARGURA_MINIMA, ALTURA_MINIMA));\n    janela.setLocationRelativeTo(null);\n    janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    janela.setLayout(new BorderLayout());\n    janela.setVisible(true);\n}\n\npublic void mostrarTela(JPanel tela) {",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Maximiza a janela",
+      "Maximiza a janela aberta",
       "Torna a janela visível",
       "Permite redimensionar a janela",
-      "Atualiza os dados salvos"
+      "Atualiza os dados da janela"
     ],
     "certa": 1,
     "explicacao": "Um JFrame começa invisível; sem essa chamada nada aparece.",
@@ -1321,10 +1321,10 @@ const perguntas = [
     "codigo": "public void desenha() {\n    janela = new JFrame(\"RUFood\");\n    Rectangle tela = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();\n    janela.setSize(Math.min(LARGURA, tela.width), Math.min(ALTURA, tela.height));\n    janela.setMinimumSize(new Dimension(LARGURA_MINIMA, ALTURA_MINIMA));\n    janela.setLocationRelativeTo(null);\n    janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    janela.setLayout(new BorderLayout());",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Impede que a janela seja reduzida abaixo desse tamanho",
+      "Define o tamanho mínimo da janela",
       "Define o tamanho máximo da janela",
-      "Minimiza a janela",
-      "Define o tamanho dos botões"
+      "Minimiza a janela para esse tamanho",
+      "Define o tamanho inicial dos botões"
     ],
     "certa": 0,
     "explicacao": "O usuário pode aumentar a janela, mas não encolhê-la além do mínimo.",
@@ -1375,10 +1375,10 @@ const perguntas = [
     "codigo": "barraSuperior.add(new JLabel(usuario.descreverPerfil()), BorderLayout.WEST);\n\nJButton btnGerenciarConta = new JButton(\"Gerenciar Conta\");\nbtnGerenciarConta.addActionListener(e -> abrirGerenciamentoConta(usuario));\nJPanel acoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));\nacoes.add(btnGerenciarConta);\nif (autenticacaoService != null && cadastroService != null) {\n    JButton sair = new JButton(\"Sair\");",
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Um embaixo do outro",
-      "Em uma grade com colunas iguais",
-      "Um ao lado do outro, alinhados à direita",
-      "Sobrepostos, um de cada vez"
+      "Um embaixo do outro, à direita",
+      "Em uma grade de colunas iguais",
+      "Lado a lado, todos alinhados à direita",
+      "Sobrepostos, mostrando um por vez"
     ],
     "certa": 2,
     "explicacao": "FlowLayout coloca os componentes em sequência; o parâmetro define o alinhamento.",
@@ -1402,10 +1402,10 @@ const perguntas = [
     "codigo": "private void desenha() {\n    setLayout(new GridBagLayout());\n    JPanel painel = new JPanel(new BorderLayout(0, 12));\n    painel.setBorder(BorderFactory.createTitledBorder(\"Entrar no RUFood\"));\n    painel.add(criarFormulario(), BorderLayout.CENTER);\n    painel.add(criarBotoes(), BorderLayout.SOUTH);\n    add(painel);",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Muda o título da janela",
-      "Coloca uma borda com o título \"Entrar no RUFood\" no painel",
-      "Cria um botão de entrar",
-      "Remove a borda do painel"
+      "Troca o título da janela por esse texto",
+      "Põe no painel uma borda com esse título",
+      "Cria no painel um botão com esse texto",
+      "Remove a borda que o painel já possuía"
     ],
     "certa": 1,
     "explicacao": "createTitledBorder desenha uma moldura com um texto no topo, agrupando visualmente o formulário.",
@@ -1428,10 +1428,10 @@ const perguntas = [
     "codigo": "tfEmail = new JTextField(26);\npfSenha = new JPasswordField(26);\n\nJPanel formulario = new JPanel(new GridLayout(0, 1, 0, 5));\nformulario.setBorder(BorderFactory.createEmptyBorder(12, 20, 0, 20));\nformulario.add(new JLabel(\"E-mail\"));\nformulario.add(tfEmail);\nformulario.add(new JLabel(\"Senha\"));",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Criam um espaçamento interno: cima, esquerda, baixo e direita",
-      "Definem posição x, y, largura e altura",
-      "Definem as cores da borda",
-      "Definem o número de linhas e colunas"
+      "Margens internas: cima, esquerda, baixo, direita",
+      "Posição e tamanho: x, y, largura e altura do painel",
+      "Cor da borda: vermelho, verde, azul e transparência",
+      "Grade: linhas, colunas e os dois espaços entre elas"
     ],
     "certa": 0,
     "explicacao": "A borda vazia não é desenhada; ela só afasta o conteúdo das bordas do painel.",
@@ -1481,10 +1481,10 @@ const perguntas = [
     "codigo": "public void entrar() {\n    try {\n        String email = tfEmail.getText();\n        String senha = new String(pfSenha.getPassword());\n        Usuario usuario = autenticacao.entrar(email, senha);\n        janela.abrirAreaDoUsuario(usuario);\n    } catch (RufoodException e) {",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Para criptografar a senha",
-      "Para apagar o campo de senha",
-      "Porque getPassword() devolve um array de char, que é convertido em String",
-      "Para esconder a senha na tela"
+      "Porque a senha precisa ser criptografada antes",
+      "Para limpar o campo de senha depois da leitura",
+      "Porque getPassword() retorna um array de char",
+      "Para que a senha continue escondida na tela"
     ],
     "certa": 2,
     "explicacao": "O JPasswordField devolve char[] em vez de String.",
@@ -1507,10 +1507,10 @@ const perguntas = [
     "codigo": "    criar.addActionListener(evento -> criarCupom());\n    formulario.add(criar);\n    formulario.add(mensagem);\n    add(formulario, BorderLayout.NORTH);\n    add(new JScrollPane(new JList<>(cupons)), BorderLayout.CENTER);\n    atualizarCupons();\n}",
     "arquivo": "ui/PainelCuponsRestaurante.java",
     "opcoes": [
-      "Cria uma tabela editável",
-      "Cria uma lista de cupons com barra de rolagem",
-      "Cria um menu suspenso",
-      "Salva os cupons em um arquivo"
+      "Cria uma tabela de cupons editável",
+      "Cria uma lista de cupons com rolagem",
+      "Cria um menu suspenso com os cupons",
+      "Grava a lista de cupons em um arquivo"
     ],
     "certa": 1,
     "explicacao": "JList mostra os itens e JScrollPane adiciona a rolagem quando eles não cabem.",
@@ -1533,10 +1533,10 @@ const perguntas = [
     "codigo": "CriterioBusca criterio = (CriterioBusca) comboCriterio.getSelectedItem();\nRespostaBusca resposta = buscaService.buscarComMensagem(\n        cliente, fonteRestaurantes, campoBusca.getText(), criterio, Map.of());\nfor (ResultadoBusca resultado : resposta.getResultados()) {\n    modeloRestaurantes.addElement(resultado);\n}\nmensagem.setText(resposta.getMensagem().isEmpty() ? \" \" : resposta.getMensagem());\nif (!modeloRestaurantes.isEmpty()) {",
     "arquivo": "ui/PainelBuscaRestaurantes.java",
     "opcoes": [
-      "O item é adicionado e a lista na tela se atualiza sozinha",
-      "O item é salvo no arquivo",
-      "Uma nova JList é criada",
-      "Nada muda até reiniciar o programa"
+      "A lista na tela mostra o novo item sozinha",
+      "O item é gravado no arquivo de restaurantes",
+      "Uma nova JList é criada contendo só esse item",
+      "A tela só muda depois de reiniciar o programa"
     ],
     "certa": 0,
     "explicacao": "A JList observa o modelo: mudou o modelo, a tela acompanha.",
@@ -1560,10 +1560,10 @@ const perguntas = [
     "codigo": "    return barra;\n}\n\nprivate JSplitPane criarAreaPrincipal() {\n    listaRestaurantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);\n    listaRestaurantes.addListSelectionListener(evento -> {\n        if (!evento.getValueIsAdjusting()) {\n            exibirCardapioSelecionado();",
     "arquivo": "ui/PainelBuscaRestaurantes.java",
     "opcoes": [
-      "Impede qualquer seleção",
-      "Seleciona o primeiro item",
-      "Permite apenas um item na lista",
-      "Permite selecionar apenas um item da lista por vez"
+      "Impede o usuário de selecionar itens",
+      "Seleciona automaticamente o primeiro item",
+      "Permite que a lista tenha um único item",
+      "Permite selecionar apenas um único item por vez"
     ],
     "certa": 3,
     "explicacao": "SINGLE_SELECTION limita a seleção, não a quantidade de itens.",
@@ -1587,10 +1587,10 @@ const perguntas = [
     "codigo": "        modeloRestaurantes.addElement(resultado);\n    }\n    mensagem.setText(resposta.getMensagem().isEmpty() ? \" \" : resposta.getMensagem());\n    if (!modeloRestaurantes.isEmpty()) {\n        listaRestaurantes.setSelectedIndex(0);\n    }\n} catch (ValidacaoException e) {\n    mensagem.setText(e.getMessage());",
     "arquivo": "ui/PainelBuscaRestaurantes.java",
     "opcoes": [
-      "Apaga o primeiro item",
-      "Seleciona o segundo item",
+      "Apaga o primeiro item da lista",
+      "Seleciona o segundo item da lista",
       "Seleciona o primeiro item da lista",
-      "Limpa a seleção"
+      "Limpa a seleção atual da lista"
     ],
     "certa": 2,
     "explicacao": "Os índices começam em 0.",
@@ -1614,10 +1614,10 @@ const perguntas = [
     "codigo": "    }\n}\n\nprivate void assumirEntregaSelecionada() {\n    int linha = tabelaDisponiveis.getSelectedRow();\n    if (linha < 0 || linha >= cacheDisponiveis.size()) {\n        exibirErro(\"Selecione um pedido disponível para assumir.\");\n        return;",
     "arquivo": "ui/PainelMotoboy.java",
     "opcoes": [
-      "A tabela está vazia no arquivo",
-      "Nenhuma linha da tabela está selecionada",
+      "A tabela não tem nenhuma coluna",
+      "Nenhuma linha está selecionada",
       "A primeira linha está selecionada",
-      "Houve erro de compilação"
+      "A tabela ainda não foi desenhada"
     ],
     "certa": 1,
     "explicacao": "getSelectedRow() devolve -1 quando não há seleção, por isso o código mostra um aviso.",
@@ -1642,9 +1642,9 @@ const perguntas = [
     "arquivo": "ui/PainelMotoboy.java",
     "opcoes": [
       "Remove todas as linhas da tabela",
-      "Remove todas as colunas",
-      "Cria uma linha vazia",
-      "Esconde a tabela"
+      "Remove todas as colunas da tabela",
+      "Cria uma linha vazia na tabela",
+      "Esconde todas as linhas da tabela"
     ],
     "certa": 0,
     "explicacao": "É usada antes de preencher a tabela de novo, para não duplicar os dados.",
@@ -1667,9 +1667,9 @@ const perguntas = [
     "codigo": "@Override\npublic boolean isCellEditable(int row, int column) {\n    return false;\n}",
     "arquivo": "ui/PainelMotoboy.java",
     "opcoes": [
-      "A tabela fica invisível",
-      "As linhas não podem ser selecionadas",
-      "A tabela não aceita novas linhas",
+      "O usuário não consegue enxergar a tabela",
+      "O usuário não consegue selecionar linhas",
+      "O programa não consegue adicionar linhas",
       "O usuário não consegue editar as células"
     ],
     "certa": 3,
@@ -1681,10 +1681,10 @@ const perguntas = [
     "codigo": "}\n\nprivate void atualizarEstadoGorjeta() {\n    boolean eMotoboy = comboAlvo.getSelectedItem() == TipoAvaliado.MOTOBOY;\n    campoGorjeta.setEnabled(eMotoboy);\n    if (!eMotoboy) {\n        campoGorjeta.setText(\"\");\n    }",
     "arquivo": "ui/PainelAvaliacaoCliente.java",
     "opcoes": [
-      "Esconde o campo quando o avaliado é o motoboy",
-      "Preenche a gorjeta automaticamente",
-      "Habilita o campo de gorjeta somente quando o avaliado é o motoboy",
-      "Valida o valor da gorjeta"
+      "Esconde o campo de gorjeta quando é motoboy",
+      "Preenche a gorjeta do motoboy automaticamente",
+      "Habilita o campo de gorjeta só para motoboy",
+      "Valida o valor de gorjeta digitado pelo cliente"
     ],
     "certa": 2,
     "explicacao": "setEnabled(false) deixa o componente desabilitado, sem aceitar interação.",
@@ -1708,10 +1708,10 @@ const perguntas = [
     "codigo": "private JPanel criarPainelDadosEspecificos() {\n    painelCamposEspecificos.setBorder(BorderFactory.createTitledBorder(\"Dados Específicos do Perfil\"));\n\n    JPanel cardCliente = new JPanel(new GridLayout(2, 2, 8, 6));\n    txtSaldoCliente.setEditable(false);\n    cardCliente.add(new JLabel(\"CPF:\"));\n    cardCliente.add(txtCpfCliente);\n    cardCliente.add(new JLabel(\"Saldo disponível (somente leitura):\"));",
     "arquivo": "ui/PainelGerenciamentoConta.java",
     "opcoes": [
-      "Esconde o campo de saldo",
-      "Impede o usuário de editar o campo de saldo",
-      "Zera o saldo",
-      "Apaga o texto do campo"
+      "Esconde da tela o campo de saldo",
+      "Impede que o usuário edite o campo de saldo",
+      "Zera o valor do saldo do cliente",
+      "Apaga o texto do campo de saldo"
     ],
     "certa": 1,
     "explicacao": "O valor continua visível, mas não pode ser digitado por cima.",
@@ -1735,10 +1735,10 @@ const perguntas = [
     "codigo": "private final ConfirmarPedidoService confirmarService;\n\nprivate final JComboBox<OpcaoRestaurante> comboRestaurante = new JComboBox<>();\nprivate final JComboBox<ItemCardapioCombo> comboProduto = new JComboBox<>();\nprivate final JSpinner spinnerQuantidade = new JSpinner(new SpinnerNumberModel(1, 1, 99, 1));\nprivate final DefaultListModel<String> modeloItens = new DefaultListModel<>();\nprivate final JLabel labelResumo = new JLabel(\"Subtotal: R$ 0,00 | Desconto: R$ 0,00 | Frete: R$ 0,00 | Total: R$ 0,00\");\nprivate final JLabel mensagem = new JLabel(\" \");",
     "arquivo": "ui/PainelNovoPedidoCliente.java",
     "opcoes": [
-      "Cria um seletor numérico que começa em 1, vai de 1 a 99 e anda de 1 em 1",
-      "Cria uma lista com os números 1, 1, 99 e 1",
-      "Cria um campo que aceita qualquer texto",
-      "Cria 99 botões"
+      "Cria um seletor de 1 a 99, que começa em 1",
+      "Cria uma lista fixa com os itens 1, 1, 99 e 1",
+      "Cria um campo de texto limitado a 99 letras",
+      "Cria um grupo com 99 botões numerados de 1 em 1"
     ],
     "certa": 0,
     "explicacao": "Os parâmetros de SpinnerNumberModel são: valor inicial, mínimo, máximo e passo.",
@@ -1762,10 +1762,10 @@ const perguntas = [
     "codigo": "if (JOptionPane.showConfirmDialog(this, \"Remover \" + produto.getNome() + \"?\",\n        \"Remover produto\", JOptionPane.YES_NO_OPTION)\n        != JOptionPane.YES_OPTION) {\n    return;\n}",
     "arquivo": "ui/PainelCardapioRestaurante.java",
     "opcoes": [
-      "Quando o usuário escolhe \"Sim\"",
-      "Sempre",
-      "Nunca",
-      "Quando o usuário não escolhe \"Sim\""
+      "Quando o usuário confirma clicando em \"Sim\"",
+      "Sempre, qualquer que seja o botão clicado",
+      "Nunca, pois o produto é removido de todo jeito",
+      "Quando o usuário não confirma com \"Sim\""
     ],
     "certa": 3,
     "explicacao": "showConfirmDialog devolve a opção escolhida. Se for diferente de YES_OPTION, o return interrompe a remoção."
@@ -1776,10 +1776,10 @@ const perguntas = [
     "codigo": "}\n\npublic void atualizarCampos() {\n    rotuloDocumento.setText(cbPerfil.getSelectedIndex() == RESTAURANTE ? \"CNPJ\" : \"CPF\");\n    CardLayout layout = (CardLayout) camposPerfil.getLayout();\n    layout.show(camposPerfil, (String) cbPerfil.getSelectedItem());\n}\n\npublic void cadastrar() {",
     "arquivo": "ui/TelaCadastro.java",
     "opcoes": [
-      "Para mostrar todos os campos lado a lado",
-      "Para desenhar cartões de pagamento",
-      "Para mostrar só os campos do perfil escolhido, trocando entre painéis no mesmo espaço",
-      "Para abrir uma janela por perfil"
+      "Para mostrar os campos dos três perfis lado a lado",
+      "Para desenhar os cartões de pagamento do cliente",
+      "Para mostrar só os campos do perfil escolhido",
+      "Para abrir uma janela separada para cada perfil"
     ],
     "certa": 2,
     "explicacao": "CardLayout empilha painéis como cartas e mostra um de cada vez.",
@@ -1805,10 +1805,10 @@ const perguntas = [
     "codigo": "painel.setBorder(BorderFactory.createTitledBorder(\"Criar conta\"));\n\nString[] perfis = { \"Cliente\", \"Restaurante\", \"Motoboy\" };\ncbPerfil = new JComboBox<>(perfis);\ncbPerfil.addItemListener(new AlterarPerfilListener(this));\n\ntfNome = new JTextField(20);\ntfEmail = new JTextField(20);",
     "arquivo": "ui/TelaCadastro.java",
     "opcoes": [
-      "Quando o usuário clica em Cadastrar",
-      "Quando muda o item selecionado na caixa de perfil",
-      "Quando a janela é fechada",
-      "Quando o mouse passa por cima"
+      "Quando o usuário clica no botão Cadastrar",
+      "Quando muda o perfil selecionado na caixa",
+      "Quando o usuário fecha a janela de cadastro",
+      "Quando o mouse passa sobre a caixa de perfil"
     ],
     "certa": 1,
     "explicacao": "ItemListener reage à mudança de seleção; aqui, ele atualiza os campos conforme o perfil.",
@@ -1846,10 +1846,10 @@ const perguntas = [
     "codigo": "private void aoTrocarRestaurante() {\n    comboProduto.removeAllItems();\n    reiniciarPedidoAtual();\n\n    OpcaoRestaurante opcao = (OpcaoRestaurante) comboRestaurante.getSelectedItem();\n    if (opcao == null) {\n        return;\n    }",
     "arquivo": "ui/PainelNovoPedidoCliente.java",
     "opcoes": [
-      "Adiciona um restaurante à caixa",
-      "Remove o restaurante selecionado",
-      "Abre a tela do restaurante",
-      "Lê o que está selecionado na caixa de seleção de restaurantes"
+      "Adiciona um restaurante à caixa de seleção",
+      "Remove da caixa o restaurante selecionado",
+      "Abre a tela do restaurante que foi escolhido",
+      "Lê o item selecionado na caixa de seleção"
     ],
     "certa": 3,
     "explicacao": "getSelectedItem() devolve um Object, por isso há a conversão para OpcaoRestaurante.",
@@ -1873,10 +1873,10 @@ const perguntas = [
     "codigo": "import com.rufood.model.Usuario;\nimport com.rufood.service.AutenticacaoService;\nimport com.rufood.service.CadastroService;\n\npublic final class TelaLogin extends JPanel {\n\n    private JanelaPrincipal janela;\n    private AutenticacaoService autenticacao;",
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Ela é uma janela independente do sistema",
-      "Ela não pode ter botões",
-      "Ela é um painel e pode ser colocada dentro da janela principal",
-      "Ela é salva em arquivo"
+      "Ela é uma janela independente das outras",
+      "Ela não pode conter botões nem campos de texto",
+      "Ela é um painel e pode ser posta na janela",
+      "Ela é gravada em arquivo ao ser fechada"
     ],
     "certa": 2,
     "explicacao": "Por isso mostrarTela(JPanel tela) aceita TelaLogin, TelaCadastro e os painéis de cada perfil: herança e polimorfismo no Swing.",
@@ -1898,10 +1898,10 @@ const perguntas = [
     "tema": "Model",
     "pergunta": "O que representam as classes do pacote model?",
     "opcoes": [
-      "As telas e botões",
+      "As telas, os painéis e os botões",
       "A leitura e escrita dos arquivos CSV",
-      "As entidades do sistema e suas regras, como Pedido, Cliente e Produto",
-      "Os listeners dos botões"
+      "As entidades do sistema e suas regras",
+      "Os listeners que tratam os cliques"
     ],
     "certa": 2,
     "explicacao": "O model é o domínio do problema: os \"objetos do mundo real\" do delivery."
@@ -1936,10 +1936,10 @@ const perguntas = [
     ],
     "arquivo": "model/Pedido.java",
     "opcoes": [
-      "O total do pedido: itens, menos o desconto, mais o frete",
-      "Apenas o valor do frete",
-      "O saldo que sobra para o cliente",
-      "O número de itens do pedido"
+      "O total: itens, menos desconto, mais frete",
+      "Apenas o frete, já descontando o valor do cupom",
+      "O saldo que sobra ao cliente depois da compra",
+      "O total: itens, mais desconto, menos o frete"
     ],
     "certa": 0,
     "explicacao": "A regra de cobrança fica no próprio model, então qualquer tela obtém o mesmo total."
@@ -1963,10 +1963,10 @@ const perguntas = [
     ],
     "arquivo": "model/Cliente.java",
     "opcoes": [
-      "Para converter reais em dólares",
-      "Para aplicar um desconto de 100%",
-      "Para o saldo nunca ser suficiente",
-      "Para comparar em centavos e evitar erros de arredondamento do double"
+      "Para converter o saldo de reais para dólares",
+      "Para aplicar um desconto de 100% no valor",
+      "Para exibir o saldo em formato de porcentagem",
+      "Para comparar em centavos, sem erro de double"
     ],
     "certa": 3,
     "explicacao": "Números double não representam todos os decimais com exatidão."
@@ -1990,10 +1990,10 @@ const perguntas = [
     ],
     "arquivo": "model/Pedido.java",
     "opcoes": [
-      "Não é possível ter dois pedidos",
-      "O pedido precisa ter um cupom",
-      "Não é possível adicionar itens a um pedido que já foi enviado",
-      "O cliente precisa ter saldo para adicionar um item"
+      "Não permitir que o cliente faça dois pedidos",
+      "Não aceitar um pedido sem um cupom aplicado",
+      "Não adicionar itens a um pedido já enviado",
+      "Não adicionar itens sem ter saldo suficiente"
     ],
     "certa": 2,
     "explicacao": "Só em PREENCHENDO_PEDIDO o pedido aceita novos itens."
@@ -2018,9 +2018,9 @@ const perguntas = [
     "arquivo": "model/Produto.java",
     "opcoes": [
       "Quando têm o mesmo nome",
-      "Quando têm o mesmo id",
+      "Quando os dois têm o mesmo id",
       "Quando têm o mesmo preço",
-      "Somente quando são o mesmo objeto na memória"
+      "Quando têm a mesma seção"
     ],
     "certa": 1,
     "explicacao": "A identidade do produto é o id, mesmo que o nome ou o preço mudem."
@@ -2044,10 +2044,10 @@ const perguntas = [
     ],
     "arquivo": "service/AutenticacaoService.java",
     "opcoes": [
-      "Porque == compara referências, e equals() compara o conteúdo das Strings",
-      "Porque == não existe em Java",
-      "Porque equals() criptografa a senha",
-      "Porque == só funciona com Strings"
+      "Porque == compara referências, e não o texto",
+      "Porque o operador == não pode ser usado em Java",
+      "Porque equals() criptografa o texto da senha",
+      "Porque == ignora a diferença entre maiúsculas"
     ],
     "certa": 0,
     "explicacao": "Duas Strings com o mesmo texto podem ser objetos diferentes na memória."
@@ -2071,9 +2071,9 @@ const perguntas = [
     ],
     "arquivo": "model/Usuario.java",
     "opcoes": [
-      "Sim, porque o id é o mesmo",
+      "Sim, porque os dois têm o mesmo id",
       "Sim, porque ambos herdam de Usuario",
-      "O código não compila",
+      "Não, porque o código sempre retorna false",
       "Não, porque são de classes diferentes"
     ],
     "certa": 3,
@@ -2098,10 +2098,10 @@ const perguntas = [
     ],
     "arquivo": "model/Produto.java",
     "opcoes": [
-      "Se os dois têm o mesmo nome",
-      "Se o outro objeto é nulo",
-      "Se os dois são exatamente o mesmo objeto na memória",
-      "Se os dois são da mesma classe"
+      "Se os dois objetos têm o mesmo nome e preço",
+      "Se o outro objeto recebido é nulo",
+      "Se os dois são o mesmo objeto na memória",
+      "Se os dois objetos são da mesma classe"
     ],
     "certa": 2,
     "explicacao": "É um atalho comum no equals(): se é a própria instância, já retorna true."
@@ -2125,10 +2125,10 @@ const perguntas = [
     ],
     "arquivo": "model/Pedido.java",
     "opcoes": [
-      "Para ordenar os itens por preço",
-      "Para descobrir se o produto já está no pedido",
-      "Para apagar o produto do cardápio",
-      "Para copiar o produto"
+      "Para ordenar os itens do pedido por preço",
+      "Para ver se o produto já está no pedido",
+      "Para remover o produto do cardápio",
+      "Para criar uma cópia do produto no pedido"
     ],
     "certa": 1,
     "explicacao": "Se o produto já está no pedido, a quantidade é somada em vez de criar um item repetido."
@@ -2151,10 +2151,10 @@ const perguntas = [
     ],
     "arquivo": "repository/Repositorio.java",
     "opcoes": [
-      "Um tipo que é definido por quem usa a interface",
-      "Uma classe chamada T que existe no projeto",
-      "Um texto",
-      "O número de registros"
+      "Um tipo definido por quem usa a interface",
+      "Uma classe chamada T criada dentro do projeto",
+      "Um texto que guarda o nome do repositório",
+      "O número total de registros armazenados"
     ],
     "certa": 0,
     "explicacao": "Assim o mesmo contrato serve para Usuario, Pedido ou EntradaCardapio."
@@ -2205,10 +2205,10 @@ const perguntas = [
     ],
     "arquivo": "repository/AvaliacaoRepositorio.java",
     "opcoes": [
-      "Qualquer coleção, inclusive de String",
-      "Apenas uma coleção declarada exatamente como Usuario",
-      "Uma coleção de Usuario ou de qualquer subclasse, como Cliente",
-      "Apenas um único usuário"
+      "Coleções de qualquer tipo, até de String",
+      "Somente coleções declaradas como Usuario",
+      "Coleções de Usuario ou de suas subclasses",
+      "Somente um usuário por vez, de qualquer tipo"
     ],
     "certa": 2,
     "explicacao": "É um curinga com limite superior (wildcard)."
@@ -2232,10 +2232,10 @@ const perguntas = [
     ],
     "arquivo": "Main.java",
     "opcoes": [
-      "A lista aceita qualquer tipo",
-      "O compilador deduz o tipo (Usuario) pela declaração à esquerda",
-      "A lista nunca pode receber elementos",
-      "É um erro de digitação"
+      "A lista passa a aceitar objetos de qualquer tipo",
+      "O compilador deduz o tipo pela declaração",
+      "A lista é criada vazia e não aceita elementos",
+      "O tipo só será escolhido quando o programa rodar"
     ],
     "certa": 1,
     "explicacao": "É o operador diamante."
@@ -2259,10 +2259,10 @@ const perguntas = [
     ],
     "arquivo": "repository/PedidoRepositorio.java",
     "opcoes": [
-      "Devolve o usuário já com o tipo pedido (Cliente, Restaurante...), sem conversão por quem chama",
-      "Busca vários usuários ao mesmo tempo",
-      "Cria um novo tipo de usuário",
-      "Dispensa o tratamento de exceções"
+      "Devolve o usuário já com o tipo que foi pedido",
+      "Busca vários usuários de tipos diferentes de uma vez",
+      "Cria um novo tipo de usuário durante a execução",
+      "Dispensa tratar as exceções ao buscar um usuário"
     ],
     "certa": 0,
     "explicacao": "O tipo de retorno U acompanha a classe passada em Class<U>."
@@ -2286,9 +2286,9 @@ const perguntas = [
     ],
     "arquivo": "model/Pedido.java",
     "opcoes": [
-      "Porque é um método abstrato",
-      "Porque Cobranca é uma interface",
-      "Porque é um construtor",
+      "Porque é um método abstrato, sem um corpo",
+      "Porque Cobranca é uma interface do projeto",
+      "Porque é o construtor da classe Cobranca",
       "Porque é um método static, que pertence à classe"
     ],
     "certa": 3,
@@ -2312,10 +2312,10 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelCliente.java",
     "opcoes": [
-      "Chama listarTodos imediatamente",
-      "Compara dois objetos",
-      "É uma referência ao método listarTodos, que será chamado depois",
-      "Declara uma herança"
+      "Chama o método imediatamente e guarda o retorno",
+      "Compara o objeto cupons com o método listarTodos",
+      "Referencia o método, para ser chamado depois",
+      "Faz cupons herdar o método chamado listarTodos"
     ],
     "certa": 2,
     "explicacao": "É o method reference, uma forma curta da lambda () -> cupons.listarTodos()."
@@ -2338,10 +2338,10 @@ const perguntas = [
     ],
     "arquivo": "repository/PedidoRepositorio.java",
     "opcoes": [
-      "Sempre 0",
-      "0 se não houver motoboy; caso contrário, o id do motoboy",
+      "Sempre 0, havendo ou não um motoboy",
+      "0 se não há motoboy; senão, o id dele",
       "O id do motoboy, mesmo que ele seja nulo",
-      "true ou false"
+      "true se há motoboy; senão, grava false"
     ],
     "certa": 1,
     "explicacao": "A forma é condição ? valorSeVerdadeiro : valorSeFalso."
@@ -2366,9 +2366,9 @@ const perguntas = [
     "arquivo": "model/Pedido.java",
     "opcoes": [
       "Percorre todos os itens, um de cada vez",
-      "Cria um novo item",
-      "Repete para sempre",
-      "Pega apenas o primeiro item"
+      "Cria um item novo dentro da lista",
+      "Repete o bloco até o programa fechar",
+      "Pega somente o primeiro item da lista"
     ],
     "certa": 0,
     "explicacao": "É o for-each, usado para percorrer coleções sem controlar índices."
@@ -2391,10 +2391,10 @@ const perguntas = [
     ],
     "arquivo": "model/StatusPedido.java",
     "opcoes": [
-      "Uma chamada que cria um novo Cliente",
-      "Um comentário",
-      "O próximo status",
-      "Um dado passado ao construtor do enum: o tipo de usuário responsável pelo status"
+      "Uma chamada que cria um novo objeto Cliente",
+      "Um comentário que documenta aquele valor",
+      "O nome do próximo status na sequência",
+      "Um dado enviado ao construtor do enum"
     ],
     "certa": 3,
     "explicacao": "Em Java, um enum pode ter atributos, construtor e métodos."
@@ -2418,10 +2418,10 @@ const perguntas = [
     ],
     "arquivo": "repository/CupomRepositorio.java",
     "opcoes": [
-      "Cria uma variável chamada FIXO",
-      "Encerra o switch",
-      "Define o caminho executado quando o tipo é \"FIXO\"",
-      "Lança uma exceção"
+      "Cria uma variável nova chamada FIXO",
+      "Encerra o switch se o tipo for \"FIXO\"",
+      "Trata o caso em que o tipo é \"FIXO\"",
+      "Lança uma exceção se o tipo for \"FIXO\""
     ],
     "certa": 2,
     "explicacao": "O switch compara o valor de tipo com cada case."
@@ -2444,10 +2444,10 @@ const perguntas = [
     ],
     "arquivo": "model/Cupom.java",
     "opcoes": [
-      "Pode ser alterado por qualquer classe",
-      "Depois de definido no construtor, não pode receber outro valor",
-      "É compartilhado por todos os cupons",
-      "Não é inicializado"
+      "Ele pode ser alterado por qualquer classe",
+      "Ele não pode receber outro valor depois",
+      "Ele é compartilhado por todos os cupons",
+      "Ele nunca chega a receber um valor inicial"
     ],
     "certa": 1,
     "explicacao": "Em atributos, final impede reatribuição."
@@ -2470,10 +2470,10 @@ const perguntas = [
     ],
     "arquivo": "model/Usuario.java",
     "opcoes": [
-      "Chama outro construtor da mesma classe",
-      "Chama o construtor da classe mãe",
-      "Cria um segundo objeto",
-      "Retorna o objeto atual"
+      "Chama outro construtor desta mesma classe",
+      "Chama o construtor que está na classe mãe",
+      "Cria um segundo objeto da mesma classe",
+      "Retorna o objeto que está sendo construído"
     ],
     "certa": 0,
     "explicacao": "this(...) reaproveita um construtor da própria classe; super(...) chama o da classe mãe."
@@ -2496,10 +2496,10 @@ const perguntas = [
     ],
     "arquivo": "util/LinhaArquivo.java",
     "opcoes": [
-      "Passar somente um objeto",
-      "Deixar o método sem corpo",
-      "Retornar vários valores",
-      "Passar qualquer quantidade de argumentos ao método"
+      "Passar exatamente um objeto como argumento",
+      "Deixar o método declarado sem nenhum corpo",
+      "Retornar vários objetos de uma só vez",
+      "Passar qualquer quantidade de argumentos"
     ],
     "certa": 3,
     "explicacao": "São os varargs: dentro do método, campos é tratado como um array."
@@ -2523,10 +2523,10 @@ const perguntas = [
     ],
     "arquivo": "util/LinhaArquivo.java",
     "opcoes": [
-      "Para ler arquivos",
-      "Para comparar textos",
-      "Para montar um texto aos poucos, sem criar uma nova String a cada parte",
-      "Para criar campos na tela"
+      "Para ler o texto de um arquivo",
+      "Para comparar dois textos diferentes",
+      "Para montar um texto aos poucos",
+      "Para criar campos de texto na tela"
     ],
     "certa": 2,
     "explicacao": "String é imutável; StringBuilder pode ser modificado."
@@ -2549,10 +2549,10 @@ const perguntas = [
     ],
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Desenha uma borda na janela",
-      "Define o BorderLayout como organizador da janela",
-      "Define a cor da janela",
-      "Fecha a janela"
+      "Desenha uma borda visível em volta da janela",
+      "Define como a janela organiza os componentes",
+      "Define a cor de fundo e das bordas da janela",
+      "Cria um segundo painel dentro da janela"
     ],
     "certa": 1,
     "explicacao": "O layout manager decide a posição e o tamanho dos componentes."
@@ -2575,10 +2575,10 @@ const perguntas = [
     ],
     "arquivo": "ui/JanelaPrincipal.java",
     "opcoes": [
-      "Define o tamanho da janela, sem ultrapassar o tamanho da tela",
-      "Maximiza sempre a janela",
-      "Define a posição da janela",
-      "Impede o redimensionamento"
+      "Define o tamanho da janela, limitado à tela",
+      "Maximiza a janela para ocupar a tela inteira",
+      "Define a posição da janela dentro da tela",
+      "Impede o usuário de redimensionar a janela"
     ],
     "certa": 0,
     "explicacao": "Math.min escolhe o menor valor entre o tamanho desejado e o disponível."
@@ -2602,10 +2602,10 @@ const perguntas = [
     ],
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Organiza os componentes em uma linha no topo",
-      "Cria uma tabela",
-      "Esconde o painel",
-      "Usa GridBagLayout no painel, o que aqui mantém o formulário centralizado"
+      "Define um layout que põe tudo em uma linha no topo",
+      "Cria uma tabela com bordas para os campos",
+      "Esconde o painel até que o formulário seja criado",
+      "Define um layout que aqui centraliza o formulário"
     ],
     "certa": 3,
     "explicacao": "Com GridBagLayout e sem restrições extras, o componente adicionado fica no centro."
@@ -2630,9 +2630,9 @@ const perguntas = [
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
       "Cria um campo que aceita no máximo 26 caracteres",
-      "Cria 26 campos de texto",
-      "Cria um campo de texto com largura de 26 colunas",
-      "Cria um rótulo com o texto 26"
+      "Cria 26 campos de texto, um embaixo do outro",
+      "Cria um campo de texto com 26 colunas de largura",
+      "Cria um rótulo exibindo o número 26 na tela"
     ],
     "certa": 2,
     "explicacao": "O número define a largura visual, não um limite de caracteres."
@@ -2656,10 +2656,10 @@ const perguntas = [
     ],
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Cria um campo para digitar o e-mail",
-      "Adiciona ao formulário um rótulo com o texto \"E-mail\"",
-      "Lê o e-mail digitado",
-      "Valida o e-mail"
+      "Adiciona um campo para digitar o e-mail",
+      "Adiciona um rótulo \"E-mail\" ao formulário",
+      "Lê o e-mail digitado no formulário",
+      "Valida o e-mail antes de enviar o formulário"
     ],
     "certa": 1,
     "explicacao": "JLabel só exibe texto; quem recebe a digitação é o JTextField."
@@ -2683,10 +2683,10 @@ const perguntas = [
     ],
     "arquivo": "ui/TelaLogin.java",
     "opcoes": [
-      "Lê o texto digitado no campo de e-mail",
-      "Escreve um texto no campo",
-      "Apaga o campo",
-      "Envia um e-mail"
+      "Lê o que foi digitado no campo de e-mail",
+      "Escreve um texto no campo de e-mail",
+      "Apaga o texto do campo de e-mail",
+      "Envia o texto digitado por e-mail"
     ],
     "certa": 0,
     "explicacao": "getText() lê e setText() escreve."
@@ -2710,10 +2710,10 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelBuscaRestaurantes.java",
     "opcoes": [
-      "Faz a busca a cada letra digitada",
-      "Faz a busca quando a tela abre",
-      "Limpa o campo de busca",
-      "Faz a busca quando o usuário aperta Enter no campo de texto"
+      "Faz a busca a cada letra digitada no campo",
+      "Faz a busca assim que a tela é aberta",
+      "Limpa o campo depois que a busca termina",
+      "Faz a busca ao apertar Enter no campo"
     ],
     "certa": 3,
     "explicacao": "Em um JTextField, o ActionListener é disparado pela tecla Enter."
@@ -2737,10 +2737,10 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelFuncionamentoRestaurante.java",
     "opcoes": [
-      "Cria um botão que abre o restaurante",
-      "Cria um campo de texto",
-      "Cria uma caixa de marcação \"Aberto\", já marcada se o restaurante estiver aberto",
-      "Abre uma nova janela"
+      "Cria um botão que abre ou fecha o restaurante",
+      "Cria um campo de texto preenchido com \"Aberto\"",
+      "Cria uma caixa de marcação com estado inicial",
+      "Abre uma janela perguntando se a loja está aberta"
     ],
     "certa": 2,
     "explicacao": "O segundo parâmetro do JCheckBox é o estado inicial."
@@ -2764,9 +2764,9 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelCuponsRestaurante.java",
     "opcoes": [
-      "Cria dois botões",
-      "Cria uma caixa de seleção com duas opções de desconto",
-      "Cria uma tabela com duas colunas",
+      "Cria dois botões, um para cada desconto",
+      "Cria uma caixa de seleção com duas opções",
+      "Cria uma tabela com duas colunas de desconto",
       "Cria um campo de texto com duas linhas"
     ],
     "certa": 1,
@@ -2791,10 +2791,10 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelNovoPedidoCliente.java",
     "opcoes": [
-      "Remove todas as opções da caixa de seleção",
+      "Remove todas as opções que estão na caixa",
       "Remove os restaurantes do arquivo",
-      "Apaga a caixa da tela",
-      "Seleciona todas as opções"
+      "Remove a caixa de seleção da tela",
+      "Marca todas as opções da caixa"
     ],
     "certa": 0,
     "explicacao": "É feito antes de recarregar a lista, para não duplicar opções."
@@ -2817,10 +2817,10 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelMotoboy.java",
     "opcoes": [
-      "Copia o modelo para um arquivo",
-      "Cria um novo modelo vazio",
-      "Adiciona uma linha à tabela",
-      "Cria a tabela que exibe os dados guardados no modelo"
+      "Copia os dados do modelo para um arquivo",
+      "Cria um novo modelo de dados, ainda vazio",
+      "Adiciona uma linha nova na tabela existente",
+      "Cria a tabela que exibe os dados do modelo"
     ],
     "certa": 3,
     "explicacao": "O modelo guarda os dados e o JTable os mostra."
@@ -2844,10 +2844,10 @@ const perguntas = [
     ],
     "arquivo": "ui/PainelCuponsRestaurante.java",
     "opcoes": [
-      "Abre uma caixa de diálogo",
-      "Imprime no terminal",
-      "Atualiza o texto exibido no rótulo de mensagem",
-      "Cria um novo rótulo"
+      "Abre uma caixa de diálogo com o texto",
+      "Imprime o texto no terminal do programa",
+      "Muda o texto exibido no rótulo de mensagem",
+      "Cria um novo rótulo abaixo do formulário"
     ],
     "certa": 2,
     "explicacao": "setText troca o conteúdo de um componente já existente."
