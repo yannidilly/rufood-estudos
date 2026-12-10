@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUFood</title>
+<style>
+  :root { --bg:#fbfaf8; --card:#fff; --text:#1f2328; --muted:#606873; --line:#dcd8d0; --accent:#b4441c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --card:#1c1f25; --text:#e6e6e6; --muted:#9aa3ad; --line:#333842; --accent:#f08a5d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text); font:18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width:100%; max-width:760px; padding:32px 20px; text-align:center; }
+  h1 { color:var(--accent); font-size:44px; margin:0 0 4px; }
+  p { color:var(--muted); margin:0; }
+  nav { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:32px; }
+  a { display:block; background:var(--card); border:2px solid var(--line); border-radius:14px; padding:28px 22px; color:inherit; text-decoration:none; transition:border-color .2s, transform .2s; }
+  a:hover, a:focus-visible { border-color:var(--accent); transform:translateY(-3px); }
+  .icone { font-size:40px; }
+  h2 { font-size:22px; margin:8px 0 6px; }
+  a p { font-size:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RUFood</h1>
+  <p>Trabalho prático de Orientação a Objetos — DCC/UFJF</p>
+  <nav>
+    <a href="arquitetura.html">
+      <div class="icone">🏗️</div>
+      <h2>Arquitetura</h2>
+      <p>Como o código está organizado: camadas, classes, fluxos e persistência.</p>
+    </a>
+    <a href="questionario.html">
+      <div class="icone">📝</div>
+      <h2>Questionário</h2>
+      <p>Perguntas de múltipla escolha sobre POO e Swing aplicados ao projeto.</p>
+    </a>
+  </nav>
+</main>
+</body>
+</html>

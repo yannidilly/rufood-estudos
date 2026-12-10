@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUFood — Questionário de POO e Swing</title>
+<style>
+  :root { --bg:#fbfaf8; --card:#fff; --text:#1f2328; --muted:#606873; --line:#dcd8d0; --accent:#b4441c; --code:#f1eee8; --ok:#1a7f4b; --okbg:#e3f4ea; --no:#b3261e; --nobg:#fbe9e7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --card:#1c1f25; --text:#e6e6e6; --muted:#9aa3ad; --line:#333842; --accent:#f08a5d; --code:#262a32; --ok:#5fd093; --okbg:#173325; --no:#ff8a80; --nobg:#3a1d1b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { color:var(--accent); font-size:24px; margin:0 0 16px; }
+  h2 { font-size:22px; margin:8px 0 14px; line-height:1.35; }
+  .topo { display:flex; justify-content:space-between; color:var(--muted); font-size:15px; }
+  .barra { height:6px; background:var(--line); border-radius:9px; margin:6px 0 22px; overflow:hidden; }
+  .barra div { height:100%; background:var(--accent); transition:width .3s; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  .tema { font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); }
+  pre { background:var(--code); border-radius:8px; padding:14px 16px; overflow-x:auto; font-size:15px; line-height:1.5; margin:0 0 6px; }
+  .arquivo { color:var(--muted); font-size:13.5px; margin:0 0 16px; }
+  code { font-family:ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+  .opcao { display:flex; gap:12px; width:100%; text-align:left; font:inherit; color:inherit; background:var(--card); border:2px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; cursor:pointer; }
+  .opcao:hover:not(:disabled) { border-color:var(--accent); }
+  .opcao:disabled { cursor:default; }
+  .opcao b { min-width:1.4em; }
+  .opcao.certa { border-color:var(--ok); background:var(--okbg); }
+  .opcao.errada { border-color:var(--no); background:var(--nobg); }
+  .explicacao { margin-top:18px; border-left:5px solid var(--accent); background:var(--code); border-radius:6px; padding:12px 16px; font-size:16.5px; }
+  .navegacao { display:flex; justify-content:space-between; margin-top:20px; gap:10px; }
+  .botao { font:inherit; font-size:16px; padding:9px 22px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:var(--bg); cursor:pointer; }
+  .botao.sec { background:transparent; color:var(--accent); }
+  .botao:disabled { opacity:.35; cursor:default; }
+  .nota { font-size:54px; font-weight:700; color:var(--accent); margin:6px 0; }
+  .dica { color:var(--muted); font-size:13.5px; text-align:center; margin-top:22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RUFood — Questionário de POO e Swing</h1>
+  <div id="app"></div>
+  <p class="dica">Atalhos: teclas A–D respondem, ← e → navegam.</p>
+</main>
+
+<script>
+// "certa" é o índice da alternativa correta (0 = A)
+const perguntas = [
+  {
+    tema: "POO · Classe abstrata",
+    pergunta: "No RUFood, Cliente, Restaurante e Motoboy herdam de Usuario. Por que Usuario foi declarada como abstrata?",
+    codigo: `public abstract class Usuario {
+    ...
+    public abstract String descreverPerfil();
+}`,
+    arquivo: "model/Usuario.java",
+    opcoes: [
+      "Para que seus atributos possam ser acessados diretamente por qualquer classe",
+      "Porque não faz sentido criar um \"usuário genérico\": ela reúne o que é comum e obriga cada subclasse a implementar descreverPerfil()",
+      "Porque classes abstratas executam mais rápido que classes comuns",
+      "Para impedir que outras classes herdem dela"
+    ],
+    certa: 1,
+    explicacao: "Uma classe abstrata não pode ser instanciada. Ela concentra id, nome, e-mail, senha e endereço, e deixa descreverPerfil() para cada subclasse definir. Quem impede herança é final, usado em Cliente, Restaurante e Motoboy."
+  },
+  {
+    tema: "POO · Interface",
+    pergunta: "Quais classes do projeto implementam a interface Avaliavel, ou seja, podem receber avaliações?",
+    codigo: `public interface Avaliavel {
+    public void adicionarAvaliacao(Avaliacao avaliacao);
+    public List<Avaliacao> getAvaliacoes();
+    ...
+}`,
+    arquivo: "model/Avaliavel.java",
+    opcoes: [
+      "Cliente e Restaurante",
+      "Pedido e Produto",
+      "Restaurante e Motoboy",
+      "Todas as subclasses de Usuario"
+    ],
+    certa: 2,
+    explicacao: "Só Restaurante e Motoboy declaram implements Avaliavel. O Cliente é quem avalia, mas não é avaliado. A interface permite que AvaliacaoService trate os dois da mesma forma."
+  },
+  {
+    tema: "POO · Polimorfismo",
+    pergunta: "A variável cupom pode guardar um CupomFixo ou um CupomPercentual. Como o Java decide qual cálculo de desconto executar?",
+    codigo: `return cupom.calcularDesconto(BigDecimal.valueOf(getSubtotal())).doubleValue();`,
+    arquivo: "model/Pedido.java — getDesconto()",
+    opcoes: [
+      "Pelo tipo real do objeto em tempo de execução",
+      "Sempre executa o método da classe Cupom",
+      "Um if dentro de Pedido verifica o tipo do cupom",
+      "Executa os dois cálculos e usa o maior desconto"
+    ],
+    certa: 0,
+    explicacao: "Isso é polimorfismo: CupomFixo e CupomPercentual sobrescrevem calcularDesconto(), e a JVM chama a versão do objeto real. Pedido não precisa saber qual é o tipo."
+  },
+  {
+    tema: "POO · Encapsulamento",
+    pergunta: "Por que getAvaliacoes() devolve uma nova lista em vez de devolver o atributo avaliacoes diretamente?",
+    codigo: `@Override
+public List<Avaliacao> getAvaliacoes(){
+    return new ArrayList<>(avaliacoes);
+}`,
+    arquivo: "model/Motoboy.java",
+    opcoes: [
+      "Para ordenar as avaliações por nota",
+      "Porque o Java não permite retornar um atributo privado",
+      "Para apagar as avaliações antigas a cada consulta",
+      "Para que quem recebe a lista não consiga alterar a lista interna do objeto"
+    ],
+    certa: 3,
+    explicacao: "É uma cópia defensiva. Adicionar ou remover itens na cópia não afeta o Motoboy; para incluir uma avaliação é preciso usar adicionarAvaliacao()."
+  },
+  {
+    tema: "POO · Herança e métodos abstratos",
+    pergunta: "RepositorioArquivo<T> já sabe ler e gravar arquivos. O que cada subclasse (UsuarioRepositorio, CupomRepositorio etc.) é obrigada a definir?",
+    codigo: `public abstract class RepositorioArquivo<T> {
+    protected abstract String serializar(T item);
+    protected abstract T desserializar(String[] campos)
+            throws PersistenciaException;
+    ...
+}`,
+    arquivo: "repository/RepositorioArquivo.java",
+    opcoes: [
+      "Como abrir e fechar o arquivo no disco",
+      "Como converter um objeto em linha de texto e uma linha de volta em objeto",
+      "Como desenhar os dados na tela",
+      "Nada: os métodos abstratos são opcionais"
+    ],
+    certa: 1,
+    explicacao: "A classe base faz o trabalho comum (carregar e salvarTodos) e as subclasses preenchem apenas o que varia. Esse padrão se chama Template Method. O <T> é um tipo genérico."
+  },
+  {
+    tema: "POO · Exceções",
+    pergunta: "SaldoInsuficienteException herda de RufoodException, que herda de Exception. O que isso significa para quem chama cliente.debitar()?",
+    codigo: `public void debitar(double valor) throws SaldoInsuficienteException {
+    ...
+    if (!temSaldoPara(valor)) {
+        throw new SaldoInsuficienteException();
+    }
+    ...
+}`,
+    arquivo: "model/Cliente.java",
+    opcoes: [
+      "Pode ignorar a exceção, pois o compilador não verifica",
+      "O programa é sempre encerrado quando o saldo é insuficiente",
+      "É obrigado a tratar com try/catch ou repassar com throws, senão o código não compila",
+      "O método passa a retornar false quando não há saldo"
+    ],
+    certa: 2,
+    explicacao: "É uma exceção verificada (checked). Já as que herdam de RuntimeException, como AvancoStatusNegadoException, não obrigam o tratamento."
+  },
+  {
+    tema: "Swing · O que essa linha faz?",
+    pergunta: "O que essa linha faz?",
+    codigo: `janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);`,
+    arquivo: "ui/JanelaPrincipal.java — linha 80",
+    opcoes: [
+      "Encerra o programa quando o usuário fecha a janela",
+      "Fecha a janela imediatamente após abri-la",
+      "Apenas esconde a janela, mantendo o programa rodando",
+      "Remove o botão de fechar da janela"
+    ],
+    certa: 0,
+    explicacao: "Sem essa configuração, o padrão do JFrame é só esconder a janela (HIDE_ON_CLOSE), e o programa poderia continuar em execução."
+  },
+  {
+    tema: "Swing · O que essa linha faz?",
+    pergunta: "Como esse painel de login organiza os componentes?",
+    codigo: `JPanel formulario = new JPanel(new GridLayout(0, 1, 0, 5));`,
+    arquivo: "ui/TelaLogin.java — linha 53",
+    opcoes: [
+      "Em 1 linha, com quantas colunas forem necessárias",
+      "Sem nenhuma linha, deixando o painel invisível",
+      "Em 5 colunas de mesma largura",
+      "Em 1 coluna, com quantas linhas forem necessárias e 5 pixels de espaço vertical"
+    ],
+    certa: 3,
+    explicacao: "Os parâmetros são (linhas, colunas, espaço horizontal, espaço vertical). O valor 0 em linhas significa \"quantas forem necessárias\"."
+  },
+  {
+    tema: "Swing · Eventos",
+    pergunta: "O que essa linha faz?",
+    codigo: `btnEntrar.addActionListener(new EntrarListener(this));`,
+    arquivo: "ui/TelaLogin.java — linha 65",
+    opcoes: [
+      "Faz o login assim que a tela é criada",
+      "Registra um objeto cujo método actionPerformed() será chamado quando o botão for clicado",
+      "Adiciona um novo botão chamado EntrarListener à tela",
+      "Muda o texto do botão para \"Entrar\""
+    ],
+    certa: 1,
+    explicacao: "EntrarListener implementa a interface ActionListener. No clique, o Swing chama actionPerformed(), que por sua vez chama tela.entrar(). É interface e polimorfismo aplicados à interface gráfica."
+  },
+  {
+    tema: "Swing · Atualização da tela",
+    pergunta: "O método mostrarTela() troca o conteúdo da janela. Para que servem as duas últimas linhas?",
+    codigo: `janela.getContentPane().removeAll();
+janela.getContentPane().add(tela, BorderLayout.CENTER);
+janela.revalidate();
+janela.repaint();`,
+    arquivo: "ui/JanelaPrincipal.java — mostrarTela()",
+    opcoes: [
+      "Fecham a janela e abrem outra",
+      "Salvam o estado da tela anterior",
+      "Recalculam o layout com os novos componentes e redesenham a janela",
+      "Removem o painel que acabou de ser adicionado"
+    ],
+    certa: 2,
+    explicacao: "revalidate() manda recalcular posições e tamanhos; repaint() redesenha. Sem elas, a janela poderia continuar mostrando o conteúdo antigo."
+  },
+  {
+    "tema": "Onde foi utilizado? · Classe abstrata",
+    "pergunta": "Onde classe abstrata foi utilizada no projeto?",
+    "opcoes": [
+      "Em Pedido e Item",
+      "Em Cliente e Motoboy",
+      "Em Usuario e Cupom",
+      "Em Validador e Cobranca"
+    ],
+    "certa": 2,
+    "explicacao": "Usuario e Cupom são abstratas, assim como RepositorioArquivo e RepositorioArquivoPorId. Cliente, Motoboy, CupomFixo etc. são as classes concretas."
+  },
+  {
+    "tema": "Onde foi utilizado? · Interface",
+    "pergunta": "Em qual destas opções foi utilizada uma interface?",
+    "opcoes": [
+      "Cliente",
+      "Descontavel",
+      "Pedido",
+      "CupomFixo"
+    ],
+    "certa": 1,
+    "explicacao": "Descontavel é uma interface com o método calcularDesconto(). A classe Cupom a implementa."
+  },
+  {
+    "tema": "Onde foi utilizado? · Herança",
+    "pergunta": "Em qual destes trechos há herança entre classes?",
+    "opcoes": [
+      "public interface Repositorio<T>",
+      "private List<Item> itens;",
+      "import com.rufood.model.Pedido;",
+      "public class CupomFixo extends Cupom"
+    ],
+    "certa": 3,
+    "explicacao": "A palavra extends indica que CupomFixo herda de Cupom."
+  },
+  {
+    "tema": "Onde foi utilizado? · Generics",
+    "pergunta": "Onde um tipo genérico foi usado para o mesmo contrato servir a vários tipos de objeto?",
+    "opcoes": [
+      "Repositorio<T>",
+      "Endereco",
+      "StatusPedido",
+      "Cobranca"
+    ],
+    "certa": 0,
+    "explicacao": "Repositorio<T> define salvar, buscar, listar e remover para qualquer tipo, como Repositorio<Usuario> e Repositorio<Pedido>."
+  },
+  {
+    "tema": "Onde foi utilizado? · Enum",
+    "pergunta": "Onde um enum foi utilizado para representar um conjunto fixo de valores?",
+    "opcoes": [
+      "SituacaoPedido",
+      "Pedido",
+      "StatusPedido",
+      "ResumoPedido"
+    ],
+    "certa": 2,
+    "explicacao": "StatusPedido é um enum com os estados do pedido. SituacaoPedido é uma classe que guarda o status atual."
+  },
+  {
+    "tema": "Onde foi utilizado? · Sobrecarga",
+    "pergunta": "Onde há sobrecarga: métodos com o mesmo nome e parâmetros diferentes?",
+    "opcoes": [
+      "descreverPerfil() em Cliente e em Motoboy",
+      "validarPositivo(double ...) e validarPositivo(int ...) em Validador",
+      "calcularDesconto() em CupomFixo e em CupomPercentual",
+      "getNome() em Usuario e getEmail() em Usuario"
+    ],
+    "certa": 1,
+    "explicacao": "Sobrecarga é mesmo nome com assinaturas diferentes na mesma classe. descreverPerfil() e calcularDesconto() nas subclasses são sobrescrita."
+  },
+  {
+    "tema": "Onde foi utilizado? · Método default",
+    "pergunta": "Onde uma interface já traz um método implementado (default)?",
+    "opcoes": [
+      "Repositorio.salvar()",
+      "Descontavel.calcularDesconto()",
+      "RestauranteConsultavel.getNome()",
+      "Avaliavel.calcularMediaAvaliacoes()"
+    ],
+    "certa": 3,
+    "explicacao": "calcularMediaAvaliacoes() é default em Avaliavel, então Restaurante e Motoboy ganham o cálculo da média sem repetir código."
+  },
+  {
+    "tema": "Onde foi utilizado? · Composição",
+    "pergunta": "Onde um objeto é formado por uma lista de outros objetos?",
+    "opcoes": [
+      "Pedido, que guarda uma lista de Item",
+      "Cliente, que estende Usuario",
+      "CupomFixo, que estende Cupom",
+      "Validador, que tem métodos estáticos"
+    ],
+    "certa": 0,
+    "explicacao": "Pedido tem um atributo List<Item>: é uma relação \"tem um\". Já extends é uma relação \"é um\"."
+  },
+  {
+    "tema": "Onde foi utilizado? · Atributo estático",
+    "pergunta": "Onde um atributo static é usado para controlar o próximo id, compartilhado por todos os objetos?",
+    "opcoes": [
+      "saldo em Cliente",
+      "nome em Produto",
+      "proximoID em Usuario",
+      "itens em Pedido"
+    ],
+    "certa": 2,
+    "explicacao": "Um atributo static pertence à classe, não a cada objeto. Pedido e Produto usam a mesma ideia com proximoId."
+  },
+  {
+    "tema": "Onde foi utilizado? · Construtor privado",
+    "pergunta": "Onde um construtor privado impede que a classe seja instanciada, pois ela só tem métodos estáticos?",
+    "opcoes": [
+      "Cliente",
+      "Cobranca",
+      "Pedido",
+      "Secao"
+    ],
+    "certa": 1,
+    "explicacao": "Cobranca tem private Cobranca() e é usada direto pela classe: Cobranca.calculaFrete(...). LinhaArquivo e ArmazenamentoArquivo fazem o mesmo."
+  },
+  {
+    "tema": "POO · Classe abstrata",
+    "pergunta": "O que acontece se alguém escrever a linha abaixo?",
+    "codigo": "Usuario u = new Usuario(\"Ana\", \"ana@example.com\", \"123\", endereco);",
+    "arquivo": "Usuario é declarada como abstract",
+    "opcoes": [
+      "Cria um usuário sem perfil",
+      "Cria automaticamente um Cliente",
+      "Compila, mas lança exceção ao executar",
+      "Erro de compilação, pois uma classe abstrata não pode ser instanciada"
+    ],
+    "certa": 3,
+    "explicacao": "Só é possível instanciar as subclasses concretas: Cliente, Restaurante ou Motoboy."
+  },
+  {
+    "tema": "POO · Classe abstrata",
+    "pergunta": "Cupom é abstrata, mas tem o método aplicar() com corpo. Isso é permitido?",
+    "codigo": "public abstract class Cupom implements Descontavel {\n    public abstract String getTipo();\n    public final BigDecimal aplicar(...) { ... }\n}",
+    "arquivo": "model/Cupom.java",
+    "opcoes": [
+      "Sim: uma classe abstrata pode misturar métodos prontos e métodos abstratos",
+      "Não: em classe abstrata todos os métodos são abstratos",
+      "Sim, mas só se o método for estático",
+      "Não: o código do projeto não compila"
+    ],
+    "certa": 0,
+    "explicacao": "aplicar() valida restaurante e validade para todos os cupons e delega o cálculo para calcularDesconto(), que cada subclasse define."
+  },
+  {
+    "tema": "POO · Classe abstrata",
+    "pergunta": "RepositorioArquivoPorId herda de RepositorioArquivo, mas não implementa serializar(). Por que compila?",
+    "codigo": "public abstract class RepositorioArquivoPorId<T>\n        extends RepositorioArquivo<T> implements Repositorio<T>",
+    "arquivo": "repository/RepositorioArquivoPorId.java",
+    "opcoes": [
+      "Porque métodos abstratos são opcionais",
+      "Porque serializar() é privado",
+      "Porque ela também é abstrata e deixa a implementação para as próprias subclasses",
+      "Porque ela é uma interface"
+    ],
+    "certa": 2,
+    "explicacao": "Só a primeira classe concreta da cadeia, como UsuarioRepositorio, é obrigada a implementar todos os métodos abstratos."
+  },
+  {
+    "tema": "POO · Interface",
+    "pergunta": "O que a declaração abaixo mostra sobre Java?",
+    "codigo": "public final class Restaurante extends Usuario\n        implements Avaliavel, RestauranteConsultavel",
+    "arquivo": "model/Restaurante.java",
+    "opcoes": [
+      "Uma classe pode herdar de três classes",
+      "Uma classe herda de uma só classe, mas pode implementar várias interfaces",
+      "Restaurante é uma interface",
+      "Avaliavel herda de Usuario"
+    ],
+    "certa": 1,
+    "explicacao": "Restaurante estende apenas Usuario e implementa duas interfaces: Avaliavel e RestauranteConsultavel."
+  },
+  {
+    "tema": "POO · Interface",
+    "pergunta": "Para que serve a interface RestauranteConsultavel na busca de restaurantes?",
+    "codigo": "public interface RestauranteConsultavel {\n    int getId();\n    String getNome();\n    String getTipoComida();\n    boolean isAberto();\n    int getLimitePedidos();\n}",
+    "arquivo": "model/RestauranteConsultavel.java",
+    "opcoes": [
+      "Salvar o restaurante no arquivo",
+      "Criar a tela de busca",
+      "Permitir que clientes editem o cardápio",
+      "Expor apenas métodos de leitura, sem dar acesso ao que altera o restaurante"
+    ],
+    "certa": 3,
+    "explicacao": "Quem usa o tipo RestauranteConsultavel só enxerga id, nome, tipo de comida, se está aberto e o limite."
+  },
+  {
+    "tema": "POO · Interface",
+    "pergunta": "Qual a vantagem de o serviço depender da interface Repositorio<Pedido>, e não de PedidoRepositorio?",
+    "codigo": "private final Repositorio<Pedido> repositorio;",
+    "arquivo": "service/PedidosRestauranteService.java",
+    "opcoes": [
+      "Dá para trocar a forma de armazenar os pedidos sem mudar o serviço",
+      "Os pedidos são salvos mais rápido",
+      "O serviço passa a não precisar de repositório nunca",
+      "Os atributos de Pedido ficam públicos"
+    ],
+    "certa": 0,
+    "explicacao": "O serviço conhece só o contrato. Uma implementação em banco de dados ou em memória poderia ser usada no lugar."
+  },
+  {
+    "tema": "POO · Interface",
+    "pergunta": "Qual é uma diferença entre Usuario (classe abstrata) e Avaliavel (interface)?",
+    "opcoes": [
+      "Avaliavel pode ser instanciada com new; Usuario não",
+      "Usuario não pode ter métodos; Avaliavel pode",
+      "Usuario tem atributos de instância, como nome e email; Avaliavel não pode ter",
+      "Não há diferença nenhuma"
+    ],
+    "certa": 2,
+    "explicacao": "Interfaces definem comportamento e não guardam estado de instância. Nenhuma das duas pode ser instanciada diretamente."
+  },
+  {
+    "tema": "POO · Polimorfismo",
+    "pergunta": "A variável usuario é do tipo Usuario. O que essa chamada exibe?",
+    "codigo": "new JLabel(usuario.descreverPerfil())",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Sempre a descrição de Cliente",
+      "A descrição conforme o tipo real: Cliente, Restaurante ou Motoboy",
+      "Sempre o texto \"Usuario\"",
+      "Nada, pois o método é abstrato"
+    ],
+    "certa": 1,
+    "explicacao": "Cada subclasse sobrescreve descreverPerfil(), e a versão executada é a do objeto real."
+  },
+  {
+    "tema": "POO · Polimorfismo",
+    "pergunta": "O parâmetro avaliado é do tipo Avaliavel. Quais objetos podem ser passados?",
+    "codigo": "public Avaliacao avaliar(Usuario solicitante, Pedido pedido,\n        Avaliavel avaliado, int nota, String comentario)",
+    "arquivo": "service/AvaliacaoService.java",
+    "opcoes": [
+      "Somente Restaurante",
+      "Qualquer Usuario, inclusive Cliente",
+      "Somente objetos criados com new Avaliavel()",
+      "Qualquer objeto cuja classe implemente Avaliavel, como Restaurante ou Motoboy"
+    ],
+    "certa": 3,
+    "explicacao": "Um único método avalia restaurantes e motoboys porque depende do contrato, não da classe concreta."
+  },
+  {
+    "tema": "POO · Polimorfismo",
+    "pergunta": "O que a anotação @Override indica no método abaixo?",
+    "codigo": "@Override\npublic String descreverPerfil() {\n    return \"Cliente: \" + getNome();\n}",
+    "arquivo": "model/Cliente.java",
+    "opcoes": [
+      "Que ele sobrescreve um método herdado, e o compilador confere isso",
+      "Que o método não pode ser chamado",
+      "Que o método é estático",
+      "Que é um método novo, sem relação com a classe mãe"
+    ],
+    "certa": 0,
+    "explicacao": "Se o nome ou os parâmetros não baterem com um método da classe mãe ou da interface, o compilador acusa erro."
+  },
+  {
+    "tema": "POO · Polimorfismo",
+    "pergunta": "O que essa condição faz?",
+    "codigo": "if (usuario instanceof Restaurante restaurante) {\n    conteudo = new PainelRestaurante(restaurante, ...);\n}",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Transforma qualquer usuário em Restaurante",
+      "Cria um novo Restaurante",
+      "Verifica se o objeto é um Restaurante e já cria a variável restaurante com esse tipo",
+      "Compara os nomes de dois restaurantes"
+    ],
+    "certa": 2,
+    "explicacao": "É o pattern matching do instanceof: testa o tipo e faz a conversão em um único passo."
+  },
+  {
+    "tema": "POO · Encapsulamento",
+    "pergunta": "Por que saldo é private e só muda por adicionarCredito() e debitar()?",
+    "codigo": "private double saldo;",
+    "arquivo": "model/Cliente.java",
+    "opcoes": [
+      "Para o saldo ocupar menos memória",
+      "Para que toda alteração passe pelas validações, como impedir valor negativo",
+      "Para o saldo não ser salvo no arquivo",
+      "Porque o tipo double não pode ser público"
+    ],
+    "certa": 1,
+    "explicacao": "Não existe setSaldo(): o objeto protege o próprio estado."
+  },
+  {
+    "tema": "POO · Encapsulamento",
+    "pergunta": "O que acontece ao tentar fazer pedido.getItens().add(item)?",
+    "codigo": "public List<Item> getItens() {\n    return Collections.unmodifiableList(itens);\n}",
+    "arquivo": "model/Pedido.java",
+    "opcoes": [
+      "O item é adicionado sem nenhuma validação",
+      "O pedido é apagado",
+      "O item é adicionado a uma cópia que é salva no arquivo",
+      "Lança exceção, pois a lista devolvida não pode ser modificada"
+    ],
+    "certa": 3,
+    "explicacao": "Para adicionar é preciso usar addItem(), que confere o status do pedido e a disponibilidade do produto."
+  },
+  {
+    "tema": "POO · Encapsulamento",
+    "pergunta": "Por que o método valida os dois valores antes de alterar qualquer atributo?",
+    "codigo": "validarFreteMinimo(freteMinimo);\nvalidarVolumeMaximo(volumeMaximo);\nthis.disponivel = disponivel;\nthis.freteMinimo = freteMinimo;\nthis.volumeMaximo = volumeMaximo;",
+    "arquivo": "model/Motoboy.java — atualizarPreferencias()",
+    "opcoes": [
+      "Para o objeto não ficar atualizado pela metade se um valor for inválido",
+      "Porque o Java exige essa ordem",
+      "Para o método rodar mais rápido",
+      "Para os valores serem convertidos em texto"
+    ],
+    "certa": 0,
+    "explicacao": "Se a segunda validação falhar, nada foi modificado e o motoboy continua em um estado consistente."
+  },
+  {
+    "tema": "POO · Encapsulamento",
+    "pergunta": "O método não tem public, private nem protected. Quem pode chamá-lo?",
+    "codigo": "void vincularRestaurante(Restaurante restaurante) {\n    this.restaurante = restaurante;\n}",
+    "arquivo": "model/Produto.java",
+    "opcoes": [
+      "Qualquer classe do projeto",
+      "Apenas a própria classe Produto",
+      "Apenas classes do mesmo pacote (model)",
+      "Nenhuma classe"
+    ],
+    "certa": 2,
+    "explicacao": "É a visibilidade de pacote. Assim, o Restaurante consegue vincular o produto, mas as telas não."
+  },
+  {
+    "tema": "POO · Herança",
+    "pergunta": "O que a linha super(...) faz no construtor?",
+    "codigo": "public CupomFixo(...) throws CupomInvalidoException {\n    super(codigo, restauranteId, validade);\n    ...\n}",
+    "arquivo": "model/CupomFixo.java",
+    "opcoes": [
+      "Cria um segundo cupom",
+      "Chama o próprio construtor novamente",
+      "Torna o cupom abstrato",
+      "Chama o construtor da classe mãe, Cupom"
+    ],
+    "certa": 3,
+    "explicacao": "A classe mãe inicializa código, restaurante e validade; a filha cuida só do valor."
+  },
+  {
+    "tema": "POO · Herança",
+    "pergunta": "O que a palavra final significa nesta declaração?",
+    "codigo": "public final class Cliente extends Usuario",
+    "arquivo": "model/Cliente.java",
+    "opcoes": [
+      "Os atributos de Cliente nunca mudam",
+      "Nenhuma classe pode herdar de Cliente",
+      "Só pode existir um objeto Cliente",
+      "Cliente é a última classe a ser compilada"
+    ],
+    "certa": 1,
+    "explicacao": "final em uma classe impede a criação de subclasses."
+  },
+  {
+    "tema": "POO · Herança",
+    "pergunta": "O que a palavra final significa neste método?",
+    "codigo": "public final BigDecimal aplicar(String idRestaurante,\n        BigDecimal subtotal, LocalDate hoje)",
+    "arquivo": "model/Cupom.java",
+    "opcoes": [
+      "As subclasses não podem sobrescrevê-lo",
+      "O método só pode ser chamado uma vez",
+      "O retorno é sempre o mesmo",
+      "O método não pode lançar exceções"
+    ],
+    "certa": 0,
+    "explicacao": "Isso garante que nenhum tipo de cupom pule a verificação de restaurante e validade."
+  },
+  {
+    "tema": "POO · Herança",
+    "pergunta": "Motoboy não declara os atributos nome e email, mas objetos Motoboy os têm. Por quê?",
+    "codigo": "public final class Motoboy extends Usuario implements Avaliavel",
+    "arquivo": "model/Motoboy.java",
+    "opcoes": [
+      "Porque vêm da interface Avaliavel",
+      "Porque o Java cria esses atributos em toda classe",
+      "Porque eles são herdados de Usuario",
+      "Porque são variáveis globais"
+    ],
+    "certa": 2,
+    "explicacao": "A herança reúne em Usuario o que é comum. Como os atributos são private, Motoboy os acessa por getNome() e getEmail()."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "Qual a vantagem de várias exceções do projeto herdarem de RufoodException?",
+    "opcoes": [
+      "Elas deixam de precisar de mensagem",
+      "Um único catch (RufoodException e) trata todas elas",
+      "Elas nunca encerram o método",
+      "Elas passam a ser não verificadas"
+    ],
+    "certa": 1,
+    "explicacao": "ValidacaoException, SaldoInsuficienteException, CupomInvalidoException e outras podem ser capturadas pelo tipo da classe mãe."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "Qual destas exceções do projeto é NÃO verificada (unchecked)?",
+    "opcoes": [
+      "SaldoInsuficienteException",
+      "PersistenciaException",
+      "ValidacaoException",
+      "AvancoStatusNegadoException"
+    ],
+    "certa": 3,
+    "explicacao": "AvancoStatusNegadoException herda de RuntimeException. As outras três descendem de Exception por meio de RufoodException."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "Qual a diferença entre throws e throw no código abaixo?",
+    "codigo": "public Usuario entrar(String email, String senha) throws ValidacaoException {\n    ...\n    throw new ValidacaoException(\"E-mail ou senha incorretos.\");\n}",
+    "arquivo": "service/AutenticacaoService.java",
+    "opcoes": [
+      "throws declara que o método pode lançar; throw lança a exceção de fato",
+      "São sinônimos",
+      "throw declara e throws lança",
+      "throws captura a exceção"
+    ],
+    "certa": 0,
+    "explicacao": "throws faz parte da assinatura do método; throw é uma instrução executada dentro dele."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "O que esse bloco faz com a ValidacaoException?",
+    "codigo": "try {\n    return new Avaliacao(...);\n} catch (ValidacaoException e) {\n    throw new PersistenciaException(\n            \"avaliação inválida: \" + e.getMessage(), e);\n}",
+    "arquivo": "repository/AvaliacaoRepositorio.java",
+    "opcoes": [
+      "Ignora o erro",
+      "Encerra o programa",
+      "Converte em PersistenciaException, guardando a original como causa",
+      "Tenta criar a avaliação de novo"
+    ],
+    "certa": 2,
+    "explicacao": "Isso é encadeamento de exceções: quem chama recebe um erro de persistência, sem perder o motivo original (e)."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "Se o login falhar, o que acontece?",
+    "codigo": "try {\n    Usuario usuario = autenticacao.entrar(email, senha);\n    janela.abrirAreaDoUsuario(usuario);\n} catch (RufoodException e) {\n    JOptionPane.showMessageDialog(this, e.getMessage());\n}",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "O programa fecha",
+      "A exceção é capturada e a mensagem aparece em uma caixa de diálogo",
+      "O usuário entra mesmo assim",
+      "A tela de cadastro é aberta"
+    ],
+    "certa": 1,
+    "explicacao": "A execução pula do entrar() direto para o catch, então abrirAreaDoUsuario() não é chamado."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "O que significa o símbolo | neste catch?",
+    "codigo": "} catch (ItemInvalidoException | RufoodException | RuntimeException e) {\n    mensagem.setText(e.getMessage());\n}",
+    "arquivo": "ui/PainelNovoPedidoCliente.java",
+    "opcoes": [
+      "As três exceções precisam acontecer juntas",
+      "Apenas a primeira é capturada",
+      "É uma operação matemática entre exceções",
+      "O mesmo bloco trata qualquer um desses tipos de exceção"
+    ],
+    "certa": 3,
+    "explicacao": "É o multi-catch, que evita repetir o mesmo tratamento em três blocos."
+  },
+  {
+    "tema": "Exceções",
+    "pergunta": "QuantidadeNegativaException herda de QuantidadeInvalidaException. O que acontece com um catch (QuantidadeInvalidaException e)?",
+    "codigo": "public class QuantidadeNegativaException\n        extends QuantidadeInvalidaException",
+    "arquivo": "exception/QuantidadeNegativaException.java",
+    "opcoes": [
+      "Captura também a QuantidadeNegativaException",
+      "Captura só a classe mãe exata",
+      "Não compila",
+      "Captura qualquer exceção do Java"
+    ],
+    "certa": 0,
+    "explicacao": "Um catch de uma classe captura também todas as suas subclasses."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "SwingUtilities.invokeLater(() -> abrirJanela(restauranteDemo));",
+    "arquivo": "Main.java — linha 23",
+    "opcoes": [
+      "Abre a janela depois de um minuto",
+      "Cria uma nova janela a cada clique",
+      "Agenda a abertura da janela na thread de eventos do Swing",
+      "Fecha a janela atual"
+    ],
+    "certa": 2,
+    "explicacao": "Componentes Swing devem ser criados e alterados na Event Dispatch Thread, e invokeLater coloca a tarefa nessa fila."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "JOptionPane.showMessageDialog(this, e.getMessage());",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "Imprime a mensagem no terminal",
+      "Mostra uma caixa de diálogo com a mensagem do erro",
+      "Cria um campo de texto na tela",
+      "Salva a mensagem em um arquivo"
+    ],
+    "certa": 1,
+    "explicacao": "JOptionPane.showMessageDialog abre uma janela de aviso; o primeiro parâmetro é o componente pai."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "abas.addTab(\"Cardápio\", new PainelCardapioRestaurante(restaurante, cardapio));",
+    "arquivo": "ui/PainelRestaurante.java — linha 45",
+    "opcoes": [
+      "Cria um botão chamado \"Cardápio\"",
+      "Abre uma nova janela de cardápio",
+      "Adiciona um produto ao cardápio",
+      "Adiciona uma aba chamada \"Cardápio\" com o painel do cardápio"
+    ],
+    "certa": 3,
+    "explicacao": "abas é um JTabbedPane; addTab recebe o título da aba e o componente que ela mostra."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "janela.setLocationRelativeTo(null);",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Centraliza a janela na tela",
+      "Esconde a janela",
+      "Move a janela para o canto superior esquerdo",
+      "Maximiza a janela"
+    ],
+    "certa": 0,
+    "explicacao": "Passar null como referência faz a janela ser posicionada no centro da tela."
+  },
+  {
+    "tema": "Arrow function (lambda)",
+    "pergunta": "O que a arrow function faz nessa linha?",
+    "codigo": "botaoBuscar.addActionListener(evento -> executarBusca());",
+    "arquivo": "ui/PainelBuscaRestaurantes.java",
+    "opcoes": [
+      "Executa executarBusca() imediatamente, uma única vez",
+      "Define o que será executado quando o botão for clicado",
+      "Compara evento com executarBusca()",
+      "Cria um método chamado evento na classe"
+    ],
+    "certa": 1,
+    "explicacao": "Em Java ela se chama expressão lambda. evento é o parâmetro, e o que vem depois de -> só roda quando o clique acontece."
+  },
+  {
+    "tema": "Arrow function (lambda)",
+    "pergunta": "A lambda abaixo substitui qual forma mais longa de escrever?",
+    "codigo": "btnSalvar.addActionListener(e -> salvarPreferencias());",
+    "arquivo": "ui/PainelMotoboy.java",
+    "opcoes": [
+      "Uma classe que implementa ActionListener e define actionPerformed()",
+      "Uma classe abstrata que herda de JButton",
+      "Um bloco try/catch",
+      "Um laço for sobre os botões"
+    ],
+    "certa": 0,
+    "explicacao": "ActionListener tem um único método, então a lambda fornece direto o corpo dele. O projeto usa as duas formas: EntrarListener é a versão em classe."
+  },
+  {
+    "tema": "Arrow function (lambda)",
+    "pergunta": "Para que uma interface possa ser implementada com uma lambda, ela precisa:",
+    "codigo": "@FunctionalInterface\npublic interface FonteCupons {\n    Collection<? extends Cupom> listar();\n}",
+    "arquivo": "service/MontarPedidoService.java",
+    "opcoes": [
+      "Não ter nenhum método",
+      "Ser uma classe abstrata",
+      "Ter pelo menos dois métodos abstratos",
+      "Ter exatamente um método abstrato"
+    ],
+    "certa": 3,
+    "explicacao": "É a chamada interface funcional, como FonteCupons e VerificadorIntegridadeConta no projeto."
+  },
+  {
+    "tema": "Arrow function (lambda)",
+    "pergunta": "O que significam os parênteses vazios antes da seta?",
+    "codigo": "Runnable aoAtualizarPedidos = () -> {\n    painelPedidos.atualizar();\n    painelAvaliacao.atualizar();\n    painelSaldo.atualizarSaldoExibido();\n};",
+    "arquivo": "ui/PainelCliente.java",
+    "opcoes": [
+      "A lambda não faz nada",
+      "A lambda não pode ser executada",
+      "A lambda não recebe nenhum parâmetro",
+      "A lambda sempre retorna null"
+    ],
+    "certa": 2,
+    "explicacao": "Runnable tem o método run(), sem parâmetros e sem retorno. O código entre chaves roda quando alguém chama aoAtualizarPedidos.run()."
+  },
+  {
+    "tema": "hashCode e equals",
+    "pergunta": "Por que Produto sobrescreve hashCode() junto com equals()?",
+    "codigo": "@Override\npublic int hashCode() {\n    return Integer.hashCode(id);\n}",
+    "arquivo": "model/Produto.java",
+    "opcoes": [
+      "Para o produto ser salvo em arquivo",
+      "Porque objetos iguais pelo equals() precisam ter o mesmo hashCode()",
+      "Para ordenar os produtos por preço",
+      "Porque o Java não compila sem hashCode() em toda classe"
+    ],
+    "certa": 1,
+    "explicacao": "HashMap e HashSet usam o hashCode para localizar o objeto e o equals para confirmar. Se os dois não combinarem, a busca falha."
+  },
+  {
+    "tema": "hashCode e equals",
+    "pergunta": "Segundo o código abaixo, quando dois cupons têm o mesmo hashCode com certeza?",
+    "codigo": "@Override\npublic int hashCode() {\n    return Objects.hash(codigo, restauranteId);\n}",
+    "arquivo": "model/Cupom.java",
+    "opcoes": [
+      "Quando têm o mesmo código e o mesmo restaurante",
+      "Quando têm a mesma validade",
+      "Quando dão o mesmo valor de desconto",
+      "Somente quando são o mesmo objeto na memória"
+    ],
+    "certa": 0,
+    "explicacao": "O hash é calculado apenas com codigo e restauranteId, os mesmos campos comparados no equals()."
+  },
+  {
+    "tema": "hashCode e equals",
+    "pergunta": "Dois objetos diferentes podem ter o mesmo hashCode?",
+    "opcoes": [
+      "Não, o hashCode é sempre único",
+      "Sim, e então o Java considera os dois iguais",
+      "Não, o programa lança uma exceção",
+      "Sim, isso é uma colisão; o equals() é usado para diferenciá-los"
+    ],
+    "certa": 3,
+    "explicacao": "A regra vale em um sentido: objetos iguais têm o mesmo hash, mas o mesmo hash não garante que sejam iguais."
+  },
+  {
+    "tema": "RuntimeException x Exception",
+    "pergunta": "Qual é a principal diferença entre herdar de Exception e de RuntimeException?",
+    "opcoes": [
+      "RuntimeException não pode ser capturada com catch",
+      "Exception só acontece durante a compilação",
+      "Com Exception o compilador obriga a tratar ou declarar; com RuntimeException não",
+      "RuntimeException não tem mensagem"
+    ],
+    "certa": 2,
+    "explicacao": "Ambas acontecem em tempo de execução. A diferença é a verificação feita pelo compilador."
+  },
+  {
+    "tema": "RuntimeException x Exception",
+    "pergunta": "Por que faz sentido SaldoInsuficienteException ser verificada (checked)?",
+    "opcoes": [
+      "Porque indica um defeito do programa que não tem como tratar",
+      "Porque é uma situação esperada no uso normal, e o código deve avisar o usuário",
+      "Porque ela encerra o sistema",
+      "Porque exceções verificadas são mais rápidas"
+    ],
+    "certa": 1,
+    "explicacao": "Saldo baixo vai acontecer no dia a dia. Já avançar um pedido fora de ordem indica uso incorreto, e por isso é uma RuntimeException."
+  },
+  {
+    "tema": "RuntimeException x Exception",
+    "pergunta": "O método lança uma exceção, mas não tem throws. Por que compila?",
+    "codigo": "public void recusarPedido() {\n    if (this.status != StatusPedido.AGUARDANDO_ACEITE) {\n        throw new RecusaDoPedidoNegadaException();\n    }\n    this.status = StatusPedido.CANCELADO;\n}",
+    "arquivo": "model/SituacaoPedido.java",
+    "opcoes": [
+      "Porque RecusaDoPedidoNegadaException herda de RuntimeException",
+      "Porque o método retorna void",
+      "Porque há um if antes do throw",
+      "Porque toda exceção própria dispensa throws"
+    ],
+    "certa": 0,
+    "explicacao": "Exceções não verificadas não precisam aparecer na assinatura do método."
+  },
+  {
+    "tema": "Listas e Coleções",
+    "pergunta": "Qual é a relação entre List e Collection?",
+    "opcoes": [
+      "Collection é um tipo de List",
+      "São nomes diferentes da mesma classe",
+      "Não têm nenhuma relação",
+      "List é um tipo de Collection que mantém ordem e permite acesso por índice"
+    ],
+    "certa": 3,
+    "explicacao": "List estende Collection. Set também, mas não aceita elementos repetidos."
+  },
+  {
+    "tema": "Listas e Coleções",
+    "pergunta": "Por que o parâmetro é Collection, e não ArrayList?",
+    "codigo": "public static void vincular(Collection<Avaliacao> avaliacoes,\n        Collection<? extends Usuario> usuarios)",
+    "arquivo": "repository/AvaliacaoRepositorio.java",
+    "opcoes": [
+      "Porque ArrayList não pode ser percorrida com for",
+      "Para impedir que a coleção tenha elementos",
+      "Para aceitar qualquer coleção, como uma lista ou um conjunto",
+      "Porque Collection é mais rápida"
+    ],
+    "certa": 2,
+    "explicacao": "Quanto mais geral o tipo do parâmetro, mais flexível é o método."
+  },
+  {
+    "tema": "Listas e Coleções",
+    "pergunta": "Por que um Set é usado para conferir ids repetidos?",
+    "codigo": "Set<Integer> ids = new HashSet<>();\nfor (Usuario usuario : usuarios) {\n    if (!ids.add(usuario.getId())) {\n        throw new PersistenciaException(...);\n    }\n}",
+    "arquivo": "repository/UsuarioRepositorio.java",
+    "opcoes": [
+      "Porque ordena os ids automaticamente",
+      "Porque não aceita duplicados, e add() devolve false se o valor já existe",
+      "Porque permite acessar o id pelo índice",
+      "Porque salva os ids no arquivo"
+    ],
+    "certa": 1,
+    "explicacao": "O if aproveita o retorno de add() para detectar o repetido enquanto insere."
+  },
+  {
+    "tema": "Listas e Coleções",
+    "pergunta": "Para que o Map é usado aqui?",
+    "codigo": "Map<Integer, Usuario> porId = new HashMap<>();\nfor (Usuario usuario : usuarios) {\n    porId.put(usuario.getId(), usuario);\n}",
+    "arquivo": "repository/AvaliacaoRepositorio.java",
+    "opcoes": [
+      "Para encontrar um usuário rapidamente a partir do id (chave → valor)",
+      "Para desenhar um mapa com os endereços",
+      "Para guardar usuários repetidos",
+      "Para ordenar os usuários pelo nome"
+    ],
+    "certa": 0,
+    "explicacao": "A chave é o id e o valor é o usuário, evitando percorrer a lista inteira a cada busca."
+  },
+  {
+    "tema": "Arquitetura do projeto",
+    "pergunta": "Em qual pacote ficam as principais regras de negócio, como as validações para confirmar um pedido?",
+    "opcoes": [
+      "ui",
+      "controller",
+      "util",
+      "model"
+    ],
+    "certa": 3,
+    "explicacao": "Pedido, Cliente e Restaurante protegem as próprias regras. Os serviços coordenam as chamadas."
+  },
+  {
+    "tema": "Arquitetura do projeto",
+    "pergunta": "Qual é a responsabilidade do pacote repository?",
+    "opcoes": [
+      "Desenhar as telas",
+      "Tratar os cliques dos botões",
+      "Ler e gravar os dados nos arquivos CSV",
+      "Definir as exceções do sistema"
+    ],
+    "certa": 2,
+    "explicacao": "Cada repositório converte objetos em linhas de texto e vice-versa."
+  },
+  {
+    "tema": "Arquitetura do projeto",
+    "pergunta": "Qual é o caminho mais comum quando o usuário clica em um botão para confirmar um pedido?",
+    "opcoes": [
+      "repository → ui → model → service",
+      "ui → service → model → repository",
+      "model → ui → repository → service",
+      "ui → util → controller → exception"
+    ],
+    "certa": 1,
+    "explicacao": "O painel chama ConfirmarPedidoService, que aciona Pedido.confirmar() e depois salva nos repositórios."
+  },
+  {
+    "tema": "Arquitetura do projeto",
+    "pergunta": "Onde os dados do sistema ficam armazenados?",
+    "opcoes": [
+      "Em arquivos CSV na pasta data/",
+      "Em um banco de dados MySQL",
+      "Apenas na memória",
+      "Em um servidor na internet"
+    ],
+    "certa": 0,
+    "explicacao": "São arquivos como usuarios.csv, cardapio.csv e pedidos.csv."
+  },
+  {
+    "tema": "Arquitetura do projeto",
+    "pergunta": "Qual a vantagem de separar telas (ui) das regras (model e service)?",
+    "opcoes": [
+      "O programa deixa de precisar de exceções",
+      "Todas as classes podem ser estáticas",
+      "Não é mais necessário compilar o projeto",
+      "Dá para mudar a interface sem reescrever as regras de negócio"
+    ],
+    "certa": 3,
+    "explicacao": "Cada pacote tem uma responsabilidade, o que facilita manter e dividir o trabalho no grupo."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "janela = new JFrame(\"RUFood\");",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Cria um botão escrito RUFood",
+      "Cria um painel invisível",
+      "Cria a janela com o título \"RUFood\"",
+      "Abre o arquivo RUFood"
+    ],
+    "certa": 2,
+    "explicacao": "JFrame é a janela principal, e o texto do construtor aparece na barra de título."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "janela.setVisible(true);",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Maximiza a janela",
+      "Torna a janela visível",
+      "Permite redimensionar a janela",
+      "Atualiza os dados salvos"
+    ],
+    "certa": 1,
+    "explicacao": "Um JFrame começa invisível; sem essa chamada nada aparece."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "janela.setMinimumSize(new Dimension(LARGURA_MINIMA, ALTURA_MINIMA));",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Impede que a janela seja reduzida abaixo desse tamanho",
+      "Define o tamanho máximo da janela",
+      "Minimiza a janela",
+      "Define o tamanho dos botões"
+    ],
+    "certa": 0,
+    "explicacao": "O usuário pode aumentar a janela, mas não encolhê-la além do mínimo."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Onde o painel acoes é posicionado na barra superior?",
+    "codigo": "barraSuperior.add(acoes, BorderLayout.EAST);",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "À esquerda",
+      "No topo",
+      "No centro",
+      "À direita"
+    ],
+    "certa": 3,
+    "explicacao": "O BorderLayout tem cinco regiões: NORTH, SOUTH, EAST (direita), WEST (esquerda) e CENTER."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Como os botões são dispostos com este layout?",
+    "codigo": "JPanel acoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));",
+    "arquivo": "ui/JanelaPrincipal.java",
+    "opcoes": [
+      "Um embaixo do outro",
+      "Em uma grade com colunas iguais",
+      "Um ao lado do outro, alinhados à direita",
+      "Sobrepostos, um de cada vez"
+    ],
+    "certa": 2,
+    "explicacao": "FlowLayout coloca os componentes em sequência; o parâmetro define o alinhamento."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "painel.setBorder(BorderFactory.createTitledBorder(\"Entrar no RUFood\"));",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "Muda o título da janela",
+      "Coloca uma borda com o título \"Entrar no RUFood\" no painel",
+      "Cria um botão de entrar",
+      "Remove a borda do painel"
+    ],
+    "certa": 1,
+    "explicacao": "createTitledBorder desenha uma moldura com um texto no topo, agrupando visualmente o formulário."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "Para que servem os quatro números?",
+    "codigo": "formulario.setBorder(BorderFactory.createEmptyBorder(12, 20, 0, 20));",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "Criam um espaçamento interno: cima, esquerda, baixo e direita",
+      "Definem posição x, y, largura e altura",
+      "Definem as cores da borda",
+      "Definem o número de linhas e colunas"
+    ],
+    "certa": 0,
+    "explicacao": "A borda vazia não é desenhada; ela só afasta o conteúdo das bordas do painel."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Qual componente é usado para que a senha não apareça enquanto é digitada?",
+    "codigo": "pfSenha = new JPasswordField(26);",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "JTextField",
+      "JLabel",
+      "JCheckBox",
+      "JPasswordField"
+    ],
+    "certa": 3,
+    "explicacao": "JPasswordField mostra símbolos no lugar dos caracteres."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "Por que há um new String(...) em volta de getPassword()?",
+    "codigo": "String senha = new String(pfSenha.getPassword());",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "Para criptografar a senha",
+      "Para apagar o campo de senha",
+      "Porque getPassword() devolve um array de char, que é convertido em String",
+      "Para esconder a senha na tela"
+    ],
+    "certa": 2,
+    "explicacao": "O JPasswordField devolve char[] em vez de String."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "add(new JScrollPane(new JList<>(cupons)), BorderLayout.CENTER);",
+    "arquivo": "ui/PainelCuponsRestaurante.java",
+    "opcoes": [
+      "Cria uma tabela editável",
+      "Cria uma lista de cupons com barra de rolagem",
+      "Cria um menu suspenso",
+      "Salva os cupons em um arquivo"
+    ],
+    "certa": 1,
+    "explicacao": "JList mostra os itens e JScrollPane adiciona a rolagem quando eles não cabem."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "A variável modeloRestaurantes é um DefaultListModel ligado a uma JList. O que acontece ao executar essa linha?",
+    "codigo": "modeloRestaurantes.addElement(resultado);",
+    "arquivo": "ui/PainelBuscaRestaurantes.java",
+    "opcoes": [
+      "O item é adicionado e a lista na tela se atualiza sozinha",
+      "O item é salvo no arquivo",
+      "Uma nova JList é criada",
+      "Nada muda até reiniciar o programa"
+    ],
+    "certa": 0,
+    "explicacao": "A JList observa o modelo: mudou o modelo, a tela acompanha."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "listaRestaurantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);",
+    "arquivo": "ui/PainelBuscaRestaurantes.java",
+    "opcoes": [
+      "Impede qualquer seleção",
+      "Seleciona o primeiro item",
+      "Permite apenas um item na lista",
+      "Permite selecionar apenas um item da lista por vez"
+    ],
+    "certa": 3,
+    "explicacao": "SINGLE_SELECTION limita a seleção, não a quantidade de itens."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "listaRestaurantes.setSelectedIndex(0);",
+    "arquivo": "ui/PainelBuscaRestaurantes.java",
+    "opcoes": [
+      "Apaga o primeiro item",
+      "Seleciona o segundo item",
+      "Seleciona o primeiro item da lista",
+      "Limpa a seleção"
+    ],
+    "certa": 2,
+    "explicacao": "Os índices começam em 0."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "O que significa linha ser menor que 0 depois dessa chamada?",
+    "codigo": "int linha = tabelaDisponiveis.getSelectedRow();\nif (linha < 0) { ... }",
+    "arquivo": "ui/PainelMotoboy.java",
+    "opcoes": [
+      "A tabela está vazia no arquivo",
+      "Nenhuma linha da tabela está selecionada",
+      "A primeira linha está selecionada",
+      "Houve erro de compilação"
+    ],
+    "certa": 1,
+    "explicacao": "getSelectedRow() devolve -1 quando não há seleção, por isso o código mostra um aviso."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "modeloDisponiveis.setRowCount(0);",
+    "arquivo": "ui/PainelMotoboy.java",
+    "opcoes": [
+      "Remove todas as linhas da tabela",
+      "Remove todas as colunas",
+      "Cria uma linha vazia",
+      "Esconde a tabela"
+    ],
+    "certa": 0,
+    "explicacao": "É usada antes de preencher a tabela de novo, para não duplicar os dados."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Qual é o efeito de sobrescrever este método no modelo da tabela?",
+    "codigo": "@Override\npublic boolean isCellEditable(int row, int column) {\n    return false;\n}",
+    "arquivo": "ui/PainelMotoboy.java",
+    "opcoes": [
+      "A tabela fica invisível",
+      "As linhas não podem ser selecionadas",
+      "A tabela não aceita novas linhas",
+      "O usuário não consegue editar as células"
+    ],
+    "certa": 3,
+    "explicacao": "Retornar false deixa a tabela somente para leitura. É um exemplo de sobrescrita aplicada ao Swing."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "campoGorjeta.setEnabled(eMotoboy);",
+    "arquivo": "ui/PainelAvaliacaoCliente.java",
+    "opcoes": [
+      "Esconde o campo quando o avaliado é o motoboy",
+      "Preenche a gorjeta automaticamente",
+      "Habilita o campo de gorjeta somente quando o avaliado é o motoboy",
+      "Valida o valor da gorjeta"
+    ],
+    "certa": 2,
+    "explicacao": "setEnabled(false) deixa o componente desabilitado, sem aceitar interação."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "txtSaldoCliente.setEditable(false);",
+    "arquivo": "ui/PainelGerenciamentoConta.java",
+    "opcoes": [
+      "Esconde o campo de saldo",
+      "Impede o usuário de editar o campo de saldo",
+      "Zera o saldo",
+      "Apaga o texto do campo"
+    ],
+    "certa": 1,
+    "explicacao": "O valor continua visível, mas não pode ser digitado por cima."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "new JSpinner(new SpinnerNumberModel(1, 1, 99, 1));",
+    "arquivo": "ui/PainelNovoPedidoCliente.java",
+    "opcoes": [
+      "Cria um seletor numérico que começa em 1, vai de 1 a 99 e anda de 1 em 1",
+      "Cria uma lista com os números 1, 1, 99 e 1",
+      "Cria um campo que aceita qualquer texto",
+      "Cria 99 botões"
+    ],
+    "certa": 0,
+    "explicacao": "Os parâmetros de SpinnerNumberModel são: valor inicial, mínimo, máximo e passo."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Quando a caixa de diálogo abaixo faz o método parar sem remover o produto?",
+    "codigo": "if (JOptionPane.showConfirmDialog(this, \"Remover \" + produto.getNome() + \"?\",\n        \"Remover produto\", JOptionPane.YES_NO_OPTION)\n        != JOptionPane.YES_OPTION) {\n    return;\n}",
+    "arquivo": "ui/PainelCardapioRestaurante.java",
+    "opcoes": [
+      "Quando o usuário escolhe \"Sim\"",
+      "Sempre",
+      "Nunca",
+      "Quando o usuário não escolhe \"Sim\""
+    ],
+    "certa": 3,
+    "explicacao": "showConfirmDialog devolve a opção escolhida. Se for diferente de YES_OPTION, o return interrompe a remoção."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Na tela de cadastro, para que o CardLayout é usado?",
+    "codigo": "CardLayout layout = (CardLayout) camposPerfil.getLayout();\nlayout.show(camposPerfil, (String) cbPerfil.getSelectedItem());",
+    "arquivo": "ui/TelaCadastro.java",
+    "opcoes": [
+      "Para mostrar todos os campos lado a lado",
+      "Para desenhar cartões de pagamento",
+      "Para mostrar só os campos do perfil escolhido, trocando entre painéis no mesmo espaço",
+      "Para abrir uma janela por perfil"
+    ],
+    "certa": 2,
+    "explicacao": "CardLayout empilha painéis como cartas e mostra um de cada vez."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "Quando esse listener é acionado?",
+    "codigo": "cbPerfil.addItemListener(new AlterarPerfilListener(this));",
+    "arquivo": "ui/TelaCadastro.java",
+    "opcoes": [
+      "Quando o usuário clica em Cadastrar",
+      "Quando muda o item selecionado na caixa de perfil",
+      "Quando a janela é fechada",
+      "Quando o mouse passa por cima"
+    ],
+    "certa": 1,
+    "explicacao": "ItemListener reage à mudança de seleção; aqui, ele atualiza os campos conforme o perfil."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "O que acontece quando o usuário troca para a aba Pedidos?",
+    "codigo": "abas.addChangeListener(evento -> {\n    if (abas.getSelectedComponent() == pedidos) {\n        pedidos.atualizar();\n    }\n});",
+    "arquivo": "ui/PainelRestaurante.java",
+    "opcoes": [
+      "A lista de pedidos é atualizada",
+      "Todos os pedidos são aceitos",
+      "Uma nova aba é criada",
+      "A janela é reiniciada"
+    ],
+    "certa": 0,
+    "explicacao": "O ChangeListener do JTabbedPane dispara a cada troca de aba e chama atualizar() quando a aba é a de pedidos."
+  },
+  {
+    "tema": "Swing · O que essa linha faz?",
+    "pergunta": "O que essa linha faz?",
+    "codigo": "OpcaoRestaurante opcao = (OpcaoRestaurante) comboRestaurante.getSelectedItem();",
+    "arquivo": "ui/PainelNovoPedidoCliente.java",
+    "opcoes": [
+      "Adiciona um restaurante à caixa",
+      "Remove o restaurante selecionado",
+      "Abre a tela do restaurante",
+      "Lê o que está selecionado na caixa de seleção de restaurantes"
+    ],
+    "certa": 3,
+    "explicacao": "getSelectedItem() devolve um Object, por isso há a conversão para OpcaoRestaurante."
+  },
+  {
+    "tema": "Swing · Aplicação",
+    "pergunta": "O que significa uma tela do projeto herdar de JPanel?",
+    "codigo": "public final class TelaLogin extends JPanel",
+    "arquivo": "ui/TelaLogin.java",
+    "opcoes": [
+      "Ela é uma janela independente do sistema",
+      "Ela não pode ter botões",
+      "Ela é um painel e pode ser colocada dentro da janela principal",
+      "Ela é salva em arquivo"
+    ],
+    "certa": 2,
+    "explicacao": "Por isso mostrarTela(JPanel tela) aceita TelaLogin, TelaCadastro e os painéis de cada perfil: herança e polimorfismo no Swing."
+  }
+];
+
+const letras = "ABCD";
+
+// embaralha a lista no lugar (algoritmo de Fisher-Yates)
+function embaralhar(lista) {
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+}
+embaralhar(perguntas);
+const respostas = new Array(perguntas.length).fill(null);
+let atual = 0;
+const app = document.getElementById("app");
+
+// cria um elemento; o texto entra por textContent para que <T> e afins apareçam como estão
+function el(tag, classe, texto) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function botao(texto, classe, acao) {
+  const b = el("button", classe, texto);
+  b.onclick = acao;
+  return b;
+}
+
+function responder(i) {
+  if (atual >= perguntas.length || respostas[atual] !== null) return;
+  respostas[atual] = i;
+  mostrar();
+}
+
+function ir(n) {
+  atual = Math.max(0, Math.min(perguntas.length, n));
+  mostrar();
+}
+
+function mostrar() {
+  app.replaceChildren();
+  if (atual === perguntas.length) return mostrarResultado();
+
+  const q = perguntas[atual];
+  const escolhida = respostas[atual];
+
+  const topo = el("div", "topo");
+  topo.append(el("span", "", `Pergunta ${atual + 1} de ${perguntas.length}`),
+              el("span", "", `Acertos: ${acertos()}`));
+  const barra = el("div", "barra");
+  const progresso = el("div");
+  progresso.style.width = `${((atual + 1) / perguntas.length) * 100}%`;
+  barra.append(progresso);
+
+  const card = el("div", "card");
+  card.append(el("div", "tema", q.tema), el("h2", "", q.pergunta));
+  if (q.codigo) {
+    const pre = el("pre");
+    pre.append(el("code", "", q.codigo));
+    card.append(pre);
+  }
+  if (q.arquivo) card.append(el("p", "arquivo", q.arquivo));
+
+  q.opcoes.forEach((texto, i) => {
+    const b = botao("", "opcao", () => responder(i));
+    b.append(el("b", "", letras[i] + ")"), el("span", "", texto));
+    if (escolhida !== null) {
+      b.disabled = true;
+      if (i === q.certa) { b.classList.add("certa"); b.append(el("b", "", "✓")); }
+      else if (i === escolhida) { b.classList.add("errada"); b.append(el("b", "", "✗")); }
+    }
+    card.append(b);
+  });
+
+  if (escolhida !== null) {
+    const titulo = escolhida === q.certa ? "Correto! " : `Resposta certa: ${letras[q.certa]}. `;
+    const exp = el("div", "explicacao");
+    exp.append(el("strong", "", titulo), q.explicacao);
+    card.append(exp);
+  }
+
+  const nav = el("div", "navegacao");
+  const voltar = botao("← Anterior", "botao sec", () => ir(atual - 1));
+  voltar.disabled = atual === 0;
+  nav.append(voltar, botao(atual === perguntas.length - 1 ? "Ver resultado" : "Próxima →", "botao", () => ir(atual + 1)));
+
+  app.append(topo, barra, card, nav);
+}
+
+function acertos() {
+  return respostas.filter((r, i) => r === perguntas[i].certa).length;
+}
+
+function mostrarResultado() {
+  const card = el("div", "card");
+  card.append(el("h2", "", "Resultado"), el("div", "nota", `${acertos()} / ${perguntas.length}`));
+  const nav = el("div", "navegacao");
+  nav.append(botao("← Revisar", "botao sec", () => ir(0)),
+             botao("Recomeçar", "botao", () => { embaralhar(perguntas); respostas.fill(null); ir(0); }));
+  card.append(nav);
+  app.append(card);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const i = ["a", "b", "c", "d"].indexOf(e.key.toLowerCase());
+  if (i >= 0) responder(i);
+  else if (e.key === "ArrowRight") ir(atual + 1);
+  else if (e.key === "ArrowLeft") ir(atual - 1);
+});
+
+mostrar();
+</script>
+</body>
+</html>
